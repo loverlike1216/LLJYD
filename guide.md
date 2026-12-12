@@ -25,3 +25,7 @@
 ### Stage 02 交接更新
 
 工程审查入口为[交接报告](v1/reports/planning/STAGE02_HANDOFF.md)和[问题哈希](shared/PLANNING_PROBLEMS.md)。主体规划提交 1e66cb7，方案 B、FMA 精度、存储、Linux 与优化均未批准。下游须先复核实际用户指令和仓库状态。核心约束为冻结前证据优先、单一核心、同一国赛配置和独立消融。旧记录所述 WSL 等待重启已由本次重启后检测更新为运行包缺失。未获得外部完整聊天或已切换模型的可验证信息。
+
+## 2026-12-12 · Stage 03 授权
+
+用户批准 Stage 02 技术路线规划，B 优先实验，保留 A′ 阻塞基线和全部判退条件。按 [8 项合同](v1/docs/planning/STAGE03_POC_PLAN.md)执行，使用分支 codex/stage03-feasibility，基点 c278e4a，源码仅在 v1/experiments/stage03，输出隔离在 v1/artifacts/stage03。Stage 02 的等待启动记录已被本轮指令取代。没有正式架构冻结、Stage 04、上板或合并授权。

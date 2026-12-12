@@ -13,3 +13,4 @@ __pycache__/
 *.elf
 *.bin
 /v1/artifacts/planning/
+/v1/artifacts/stage03/
