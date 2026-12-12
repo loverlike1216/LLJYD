@@ -1,0 +1,239 @@
+{
+  "method": "static-linked-bench-symbols",
+  "binutils": "GNU objdump (xPack GNU RISC-V Embedded GCC x86_64) 2.45",
+  "selected": {
+    "core": {
+      "n": 2291,
+      "bytes": 6450,
+      "compressed": 1357,
+      "branch": 212,
+      "mem": 659,
+      "fp": 0,
+      "fma": 0,
+      "divsqrt": 0,
+      "m": 13,
+      "soft_df_sites": 0,
+      "d_ops": 0,
+      "functions": 46,
+      "text_data_bss": [
+        191016,
+        3164,
+        3540
+      ],
+      "elf_sha256": "d6d561c3cde40a869a750d3910a3eb44199cc23977b14a3c4672be067630c459",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    },
+    "sha-test": {
+      "n": 4350,
+      "bytes": 14012,
+      "compressed": 1694,
+      "branch": 30,
+      "mem": 316,
+      "fp": 0,
+      "fma": 0,
+      "divsqrt": 0,
+      "m": 0,
+      "soft_df_sites": 0,
+      "d_ops": 0,
+      "functions": 12,
+      "text_data_bss": [
+        208610,
+        3596,
+        1332
+      ],
+      "elf_sha256": "cb6771bf23cad91f9a2d7536fc2323e9c20d19ee0dacb69cb882f2251f056371",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    },
+    "cjpeg-rose7-preset": {
+      "n": 8877,
+      "bytes": 23804,
+      "compressed": 5852,
+      "branch": 727,
+      "mem": 3859,
+      "fp": 0,
+      "fma": 0,
+      "divsqrt": 0,
+      "m": 80,
+      "soft_df_sites": 0,
+      "d_ops": 0,
+      "functions": 139,
+      "text_data_bss": [
+        215812,
+        268524,
+        1332
+      ],
+      "elf_sha256": "5de580ae6bdc8918e4ed1b011e6b9a6bdc0d381ef19b0201a021740d45586fc9",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    },
+    "parser-125k": {
+      "n": 4424,
+      "bytes": 12420,
+      "compressed": 2638,
+      "branch": 443,
+      "mem": 1504,
+      "fp": 0,
+      "fma": 0,
+      "divsqrt": 0,
+      "m": 4,
+      "soft_df_sites": 0,
+      "d_ops": 0,
+      "functions": 37,
+      "text_data_bss": [
+        208688,
+        3500,
+        1340
+      ],
+      "elf_sha256": "9f5e61bbfad4413109ef5bfbbd26cf0c596d648d38f90ae7c1577c4aae6e301a",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    },
+    "zip-test": {
+      "n": 11383,
+      "bytes": 31926,
+      "compressed": 6803,
+      "branch": 1197,
+      "mem": 4094,
+      "fp": 0,
+      "fma": 0,
+      "divsqrt": 0,
+      "m": 20,
+      "soft_df_sites": 0,
+      "d_ops": 0,
+      "functions": 97,
+      "text_data_bss": [
+        243690,
+        3700,
+        1336
+      ],
+      "elf_sha256": "155fe75c4c420e922cba5693e496fa0a358c3dc9b4d0aa3c8728728c536d1366",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    },
+    "linear_alg-mid-100x100-sp": {
+      "n": 1446,
+      "bytes": 4246,
+      "compressed": 769,
+      "branch": 83,
+      "mem": 470,
+      "fp": 83,
+      "fma": 32,
+      "divsqrt": 5,
+      "m": 8,
+      "soft_df_sites": 0,
+      "d_ops": 0,
+      "functions": 13,
+      "text_data_bss": [
+        199576,
+        4404,
+        2364
+      ],
+      "elf_sha256": "dd98cc3262fda2a42cf80e2e57c10daa8fc7649b9fc8681f8dc3b382221ea6ed",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    },
+    "loops-all-mid-10k-sp": {
+      "n": 5863,
+      "bytes": 17366,
+      "compressed": 3043,
+      "branch": 484,
+      "mem": 2212,
+      "fp": 473,
+      "fma": 69,
+      "divsqrt": 41,
+      "m": 12,
+      "soft_df_sites": 0,
+      "d_ops": 0,
+      "functions": 51,
+      "text_data_bss": [
+        214412,
+        6164,
+        4308
+      ],
+      "elf_sha256": "873e2d8516194d6efe0bbdc3e05aaefc86e0912494cb567df7ebafdb5f4455e5",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    },
+    "nnet_test": {
+      "n": 1605,
+      "bytes": 4744,
+      "compressed": 838,
+      "branch": 92,
+      "mem": 560,
+      "fp": 0,
+      "fma": 0,
+      "divsqrt": 0,
+      "m": 5,
+      "soft_df_sites": 32,
+      "d_ops": 0,
+      "functions": 11,
+      "text_data_bss": [
+        201878,
+        4964,
+        41308
+      ],
+      "elf_sha256": "367e43bea3423c67fea0690ed94ce6c1f2f2cbfeeecd5227cf50bd1a67a3b868",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    },
+    "radix2-big-64k": {
+      "n": 1308,
+      "bytes": 3832,
+      "compressed": 700,
+      "branch": 62,
+      "mem": 576,
+      "fp": 0,
+      "fma": 0,
+      "divsqrt": 0,
+      "m": 0,
+      "soft_df_sites": 31,
+      "d_ops": 0,
+      "functions": 12,
+      "text_data_bss": [
+        1581424,
+        3580,
+        1716
+      ],
+      "elf_sha256": "ee999658fc1e8faf281addfdb45bfb91d371d19a63315493a098a5805516f756",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    }
+  },
+  "before_explicit_SP": {
+    "linear_alg-mid-100x100-sp": {
+      "n": 2091,
+      "bytes": 5736,
+      "compressed": 1314,
+      "branch": 85,
+      "mem": 816,
+      "fp": 0,
+      "fma": 0,
+      "divsqrt": 0,
+      "m": 8,
+      "soft_df_sites": 76,
+      "d_ops": 0,
+      "functions": 13,
+      "text_data_bss": [
+        200952,
+        4564,
+        2532
+      ],
+      "elf_sha256": "f9c0374ae8e98732fd8a0564273f03d3ced4400955543aafc05f1d93203db7c1",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    },
+    "loops-all-mid-10k-sp": {
+      "n": 8419,
+      "bytes": 22968,
+      "compressed": 5354,
+      "branch": 488,
+      "mem": 3637,
+      "fp": 0,
+      "fma": 0,
+      "divsqrt": 0,
+      "m": 12,
+      "soft_df_sites": 301,
+      "d_ops": 0,
+      "functions": 51,
+      "text_data_bss": [
+        220112,
+        6156,
+        4340
+      ],
+      "elf_sha256": "a23a2bcf3980efd5310d2391bff41edd7412b59059cf6b8df554509a24931155",
+      "arch": "rv32i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcf1p0"
+    }
+  }
+}
