@@ -25,3 +25,7 @@
 1. 再核 [外部依赖](../../../shared/BLOCKERS.md) 和 P-003–011 的 ID、哈希与授权。先锁实验 manifest、seed、参考、报错和证据路径。官方资料不齐时不能标称正式目标。
 2. 按 [POC 合同](../../docs/planning/STAGE03_POC_PLAN.md)开展 01 关键路径、02 整数、03 浮点、05 存储、06 特权原子。04 用 01 接口检验精确退休，07 用 03/04 做消融，08 核平台和精度。目录限 v1/experiments/stage03，严禁写入正式产品区。
 3. 用[指标](../../docs/planning/PERFORMANCE_TARGETS.md)与[验证矩阵](../../docs/planning/VERIFICATION_PLAN.md)对每个候选给出真实证据。失败按[风险表](../../docs/planning/RISK_REGISTER.md)回退并重测，逐项 REVALIDATE_DECISION。用户复核前不能按[开发路线](../../docs/planning/DEVELOPMENT_ROADMAP.md)开始 Stage 04。
+
+## 同步记录
+
+主体交接提交 775236c 已在 [草稿 PR #2](https://github.com/loverlike1216/LLJYD/pull/2) 确认，目标 main，未自动合并。状态跟踪提交随同一 PR 更新。离线交接可在 Git 导出目录用 Python 3.10 运行 `python -B v1/scripts/planning/check.py`。本机另跑 --local。两者分别核对规划材料和本机历史证据。八个可编辑图块经 Mermaid 11.12.2 解析通过，未进行图像渲染验收。
