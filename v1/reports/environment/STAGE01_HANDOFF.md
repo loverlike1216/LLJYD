@@ -4,6 +4,8 @@
 
 Stage 01 判定为 `ACCEPT WITH LIMITATIONS`。最新源码验证提交为 `b148bf86af4c0637af7cace1be92a7a0a29eeb67`，完整复跑在 `v1/artifacts/environment/fresh-20261212-104450`，[证据清单](RUN_EVIDENCE.json) 提供关键文件 SHA-256 与执行记录。当前可以进行条件化路线规划。
 
+Stage 01 通过开发分支提交审查，创建时状态为 OPEN。对应 [GitHub PR #1](https://github.com/loverlike1216/LLJYD/pull/1)。
+
 ## 恢复顺序
 
 1. 查看 [guide](../../../guide.md)，确认赛题目标、工作区权限、阶段分工和版本门禁。

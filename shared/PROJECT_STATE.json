@@ -5,6 +5,7 @@
   "workspace_path": "E:\\Codex_project\\JYD",
   "branch": "stage01/environment-setup",
   "default_branch": "main",
+  "stage01_pull_request": "https://github.com/loverlike1216/LLJYD/pull/1",
   "active_version": "v1",
   "current_stage": "Stage 01 / ENVIRONMENT_SETUP",
   "latest_context_checkpoint": "CP-20261212-001",
