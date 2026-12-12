@@ -26,3 +26,20 @@ if ($LASTEXITCODE) { throw 'implementation' }
 - 额外交叉入口 `& $py -B "$base/cross.py" testfloat <03主轮ID>`，参数也可为 spike 配 02、atomic 配 06、endian 配 08。需 v0。TestFloat level 1 加慢模型，按 op / rm 分组。额外软件构建从工程根执行 `& "$env:LLJYD_LOCAL/msys64/usr/bin/bash.exe" -lc 'bash v1/experiments/stage03/software.sh'`。临时文件、map、第三方输出和警告日志不入库。
 - `shell.sv` 统一寄存边界。`route.tcl` 单独跑各 V，`bank.tcl` 将多个具有独立同周期时钟、端口、边界 FF 的 V 并列在同一颗器件内，按时钟组和层次各自统计。两种方法共享 0.4 ns I/O 预算和 5 ns 主时钟，按同一实验的同一方法配对。并列布局会有资源竞争。08 双时钟只用单独流程，另加载 async.tcl。约束由 Tcl 提供。策略为 Default 与 place/route Explore，本机初次 02 Explore 另执行 phys_opt_design，详见本机 impl2/route.tcl。布线后改周期仅作 STA。无板级引脚、实测时钟和 bitstream。
 - 参数映射、每项结果、运行 ID、批次清单及验证脚本见[报告](../../reports/stage03/STAGE03_HANDOFF.md)。正式评估必须复核时序表、回退和未覆盖项。
+
+## 批量复现和核查
+
+运行 `pwsh -NoProfile -File v1/experiments/stage03/replay.ps1` 前要有完整的 Stage 01 依赖和空的 Stage 03 输出树。脚本保护已有输出，不自动清理。在现有机器上只核对原始结果时，执行下列只读原始日志的分析，它们会刷新 reports 下的派生表。
+
+```powershell
+& $py -B "$base/collect.py" --verify
+if ($LASTEXITCODE) { throw 'evidence' }
+& $py -B "$base/compare.py"
+if ($LASTEXITCODE) { throw 'pairs' }
+& $py -B "$base/audit_extra.py" --verify
+if ($LASTEXITCODE) { throw 'extra' }
+```
+
+本机按组分批运行并做过失败重试。整合入口只做语法和已有目录保护验证，尚未在第二台机器整轮执行。过往失败输入不会由新一轮自动重造。签核应分别核对版本、源摘要、机型、工具、DCP 以及行为回归。物理实现不保证跨次字节一致。生成脚本会写同名摘要，历史签核以对应 Git 提交为准。
+
+03 的 V10 至 V13 是带公共外壳的限操作选择，可能残留未激活的数据路径。额外 isolate.py 自动从已验证源提取各运算输出的组合逻辑和寄存器，复测各自的物理代价。04 的 guard 和 05 的 wb 单独用 extra.py 运行。批量脚本在本机等价策略下正式运行前请确保有充足的内存和磁盘及合法可用的 Vivado 许可证。Windows 下的 AMD 7 系列器件实现记录见各级报告。

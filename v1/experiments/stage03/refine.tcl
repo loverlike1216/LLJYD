@@ -13,7 +13,7 @@ foreach strat {Default Explore} {
  set fp [open cells-$strat.txt w]
  foreach c $cells {puts $fp $c}
  close $fp
- foreach {name src dst} {rx *r_reg* *ra_reg* prediction *launch_reg* *pred_reg* redirect *ra_reg* *recovery_reg*} {
+ foreach {name src dst} {rx *r_reg* *ra_reg* prediction *launch_reg* *pred* redirect *ra_reg* *recovery_reg*} {
   set start [filter $cells "NAME =~ $src"]
   set end [filter $cells "NAME =~ $dst"]
   if {[llength $start] && [llength $end]} {

@@ -84,6 +84,7 @@ def physical(root,dst,number,need):
 def simulations(root,dst,number,need):
  runs=[];measures=[];files=[];lat=[]
  for f in sorted(art.glob('r*.log')):
+  if f.name=='r5.log' and (art/'r5fix.log').is_file():continue
   for n,seed,runid in re.findall(r'(?m)^(\d\d) (\d+) .*?[\\/](\d{4}-\d{6}-\d+)\s*$',text(f)):
    if int(n)!=number or 'MATCH '+runid not in text(f):continue
    run=root/runid
@@ -130,8 +131,9 @@ def simulations(root,dst,number,need):
   if number!=5:
    for seed in set(r['seed'] for r in runs):assert len(set(r['vectors_sha256'] for r in runs if r['seed']==seed))==1
  print('replays',len(runs),'retirements',sum(r['matched'] for r in runs))
-for number,need in enumerate([4,4,5,6,4,2,6,1],1):
- slug=f'poc-{number:02}'
- root=art/slug;dst=report/slug;dst.mkdir(exist_ok=True,parents=True)
- physical(root,dst,number,need)
- simulations(root,dst,number,need if number!=3 else 1)
+if __name__=='__main__':
+ for number,need in enumerate([4,4,5,6,4,2,6,1],1):
+  slug=f'poc-{number:02}'
+  root=art/slug;dst=report/slug;dst.mkdir(exist_ok=True,parents=True)
+  physical(root,dst,number,need)
+  simulations(root,dst,number,need if number!=3 else 1)

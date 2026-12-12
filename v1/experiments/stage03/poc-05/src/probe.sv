@@ -5,7 +5,7 @@ module probe #(parameter integer V=0)(
  localparam L=V==3?2:3, W=V>=2?2:1, I=W==2?10:11, S=I-L, SETS=1<<S;
  localparam IDLE=0,LOOK=1,ADDRESS=2,WAIT_DATA=3,REFILL=4,RESP=5;
  (* ram_style="block" *) logic [31:0] ram[0:8191];
- (* ram_style="block" *) logic [31:0] lines[0:W-1][0:(1<<I)-1];
+
  logic [12:I] tags[0:W-1][0:SETS-1];
  logic [SETS-1:0] valid[0:W-1],lru;
  logic [31:0] cached[0:W-1],data,memq;
@@ -36,10 +36,15 @@ module probe #(parameter integer V=0)(
  always_ff @(posedge clk)begin
   memq<=ram[fetch_addr];
   for(int j=0;j<4;j++)if(writebus&&we[j])ram[a][8*j+:8]<=data[8*j+:8];
-  for(int k=0;k<W;k++)begin
-   cached[k]<=lines[k][d[I-1:0]];
-   if(phase==REFILL&&way==k[0]) lines[k][{idx,beat}]<=memq;
-   if(writebus&&match_q[k])lines[k][a[I-1:0]]<=merged;
+ end
+ // A single explicit write address for both refill and write-through.
+ for(genvar k=0;k<W;k++)begin: banks
+  (* ram_style="block" *) logic [31:0] words[0:(1<<I)-1];
+  wire refill=phase==REFILL&&way==k[0];
+  wire [I-1:0] waddr=refill?{idx,beat}:a[I-1:0];
+  always_ff @(posedge clk) begin
+   cached[k]<=words[d[I-1:0]];
+   if(refill||(writebus&&match_q[k]))words[waddr]<=refill?memq:merged;
   end
  end
  always_ff @(posedge clk)begin
