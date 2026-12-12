@@ -70,5 +70,7 @@ Invoke-LabPython extra @('05/wb')
 Invoke-LabPython isolate
 Invoke-LabPython collect @('--verify')
 Invoke-LabPython compare
+Invoke-LabPython threshold
 Invoke-LabPython audit_extra @('--verify')
+Invoke-LabPython check_reports @('--local')
 Write-Output 'Replays recorded. Review negative slack, counterexamples, status and open requirements separately.'

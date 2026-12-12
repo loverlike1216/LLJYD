@@ -1,0 +1,11 @@
+{
+  "seed": 20307,
+  "python_only": {
+    "den_minus_8r_-1": 65536,
+    "t_minus_16q_plus_1_-1": 65536,
+    "den_minus_8r_0": 65536,
+    "t_minus_16q_plus_1_0": 65536,
+    "den_minus_8r_1": 65536,
+    "t_minus_16q_plus_1_1": 65536
+  }
+}

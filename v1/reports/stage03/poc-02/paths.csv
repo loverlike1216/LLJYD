@@ -1,0 +1,9 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+impl2,0,Default,cpu,launch_reg[32]/C,dut/answer_reg[30]/D,8.542,4.161,48.714,4.381,51.286
+impl2,0,Explore,cpu,launch_reg[32]/C,dut/answer_reg[11]/D,8.197,3.541,43.199,4.656,56.801
+impl2,1,Default,cpu,launch_reg[32]/C,dut/answer_reg[31]/D,8.445,3.839,45.461,4.606,54.538
+impl2,1,Explore,cpu,launch_reg[32]/C,dut/answer_reg[25]/D,7.891,3.879,49.160,4.012,50.840
+impl2,2,Default,cpu,launch_reg[32]/C,dut/answer_reg[30]/D,8.643,4.241,49.066,4.402,50.934
+impl2,2,Explore,cpu,launch_reg[32]_replica/C,dut/answer_reg[14]/D,8.390,3.453,41.157,4.937,58.843
+impl2,3,Default,cpu,launch_reg[32]/C,dut/answer_reg[28]/D,8.454,3.803,44.985,4.651,55.015
+impl2,3,Explore,cpu,launch_reg[34]/C,dut/answer_reg[28]/D,7.770,4.129,53.139,3.641,46.861

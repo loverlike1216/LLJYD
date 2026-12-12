@@ -1,0 +1,9 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+impl1,0,Default,cpu,dut/rb_reg[3]/C,dut/r_reg[pc][2]_srl4/CE,6.749,2.799,41.475,3.950,58.525
+impl1,0,Explore,cpu,dut/rb_reg[3]/C,dut/r_reg[pred][24]_srl3/CE,6.698,3.022,45.119,3.676,54.881
+impl1,1,Default,cpu,dut/ra_reg[3]/C,dut/r_reg[ctl][10]_srl4/CE,6.801,2.878,42.319,3.923,57.681
+impl1,1,Explore,cpu,dut/rb_reg[10]/C,dut/r_reg[pred][24]_srl3/CE,6.904,2.706,39.195,4.198,60.805
+impl1,2,Default,cpu,dut/ra_reg[0]/C,dut/r_reg[pc][10]_srl4/CE,6.448,2.777,43.067,3.671,56.933
+impl1,2,Explore,cpu,dut/x_reg[ctl][4]/C,dut/ra_reg[18]/R,6.336,2.163,34.139,4.173,65.861
+impl1,3,Default,cpu,dut/rb_reg[3]/C,dut/r_reg[pc][18]_srl4/CE,6.674,2.811,42.120,3.863,57.880
+impl1,3,Explore,cpu,dut/rb_reg[15]/C,dut/r_reg[imm][25]_srl3/CE,6.548,2.816,43.004,3.732,56.996

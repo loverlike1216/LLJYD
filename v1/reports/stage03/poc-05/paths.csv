@@ -1,0 +1,9 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+bank2,0,Default,c0,lane0/dut/banks[0].words_reg_0/CLKBWRCLK,lane0/dut/banks[0].words_reg_0/DIADI[9],4.057,2.230,54.963,1.827,45.037
+bank2,1,Default,c1,lane1/launch_reg[5]/C,lane1/dut/match_q_reg[0]/D,4.557,1.590,34.892,2.967,65.108
+bank2,2,Default,c2,lane2/dut/banks[1].words_reg/CLKBWRCLK,lane2/dut/banks[1].words_reg/DIADI[20],4.374,2.335,53.385,2.039,46.615
+bank2,3,Default,c3,lane3/launch_reg[3]/C,lane3/dut/match_q_reg[1]/D,4.829,1.579,32.696,3.250,67.304
+bank2,0,Explore,c0,lane0/dut/banks[0].words_reg_0/CLKBWRCLK,lane0/dut/banks[0].words_reg_0/DIADI[5],4.099,2.230,54.403,1.869,45.597
+bank2,1,Explore,c1,lane1/launch_reg[4]/C,lane1/dut/match_q_reg[0]/D,4.636,1.553,33.496,3.083,66.504
+bank2,2,Explore,c2,lane2/launch_reg[4]/C,lane2/dut/match_q_reg[1]/D,4.714,1.473,31.246,3.241,68.754
+bank2,3,Explore,c3,lane3/launch_reg[3]/C,lane3/dut/match_q_reg[1]/D,4.727,1.519,32.131,3.208,67.869

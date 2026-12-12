@@ -1,0 +1,5 @@
+batch,V,strategy,WNS,TNS,WHS,THS,WPWS,TPWS,LUT,FF,RAMB36eq,DSP,dut_lut,dut_ff,route_errors,checks,drc,cdc_critical
+impl1,0,Default,0.603,0.0,-0.019,-0.037,1.37,0.0,386,549,16.0,0,386,391,0,,RTSTAT-10 ZPS7-1,208
+impl1,0,Explore,0.436,0.0,-0.019,-0.037,1.37,0.0,385,549,16.0,0,385,391,0,,RTSTAT-10 ZPS7-1,208
+impl2,0,Default,0.568,0.0,-0.019,-0.075,1.37,0.0,467,625,16.0,0,467,467,0,,RTSTAT-10 ZPS7-1,0
+impl2,0,Explore,0.66,0.0,-0.019,-0.075,1.37,0.0,467,625,16.0,0,467,467,0,,RTSTAT-10 ZPS7-1,0
