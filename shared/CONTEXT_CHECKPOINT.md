@@ -1,31 +1,37 @@
 ---
-checkpoint_id: CP-20261212-003
+checkpoint_id: CP-20261213-005
 project_id: LLJYD
 project_name: LLJYD
 repository: https://github.com/loverlike1216/LLJYD.git
 branch: codex/stage03-feasibility
 base_commit: c278e4abc61c4db3797768c2866b70327610d5c4
-head_commit: 33c4fc9660b3b7c10fe5e82e7295681a22b35333
+head_commit: 4da26680264cfea97ce21d27dc5d067717454f67
 active_version: v1
 version_status: ACTIVE
 current_stage: Stage 03 / FEASIBILITY
-checkpoint_reason: Stage 03 experiment and handoff boundary
-created_at: 2026-12-12
+checkpoint_reason: End of Stage 03 revision under P-20261212-012
+created_at: 2026-12-13T00:45:05+08:00
 created_by: Codex
 source_of_truth: repository
 status: VALID
 ---
 
-# LLJYD v1 · 当前检查点
+# LLJYD v1 · Stage 03 专项修订交接
 
-工作区 `E:\Codex_project\JYD`。head_commit 指检查点前的证据提交，后续状态提交见 git log 和 [PR #3](https://github.com/loverlike1216/LLJYD/pull/3)。先读 [guide](../guide.md)、[项目](PROJECT_STATE.json)、[版本](VERSION_STATE.json)、[决策](DECISIONS.md)、[验收](ACCEPTANCE.md)、[阻塞](BLOCKERS.md)，复核 git status、origin、分支与最新证据。归档副本中的相对链接以 shared 为基准。
+**REVISE，停止。** 根目录 `E:\Codex_project\JYD`。head_commit 指写入检查点前的证据提交 4da2668。状态提交查 git log 和[草稿 PR #3](https://github.com/loverlike1216/LLJYD/pull/3)，目标 stage02/technical-planning。当前只维护 v1。用户要求面向国赛的自主单核、同配置与原始软件。未冻结正式架构。
 
-## 已完成与证据
+## 决策与边界
 
-用户[实际授权](../AI-interaction-memory/codex/stage03.md)取代 Stage 02 待启动状态。目标仍是国赛单一核心、统一配置和软件，同一位流优先。D03-01 限定八项独立原型。实现、仿真、两策略综合与布局布线、参考比对、九项交叉构建完成。未在板上、完整正式核、操作系统或实际赛务程序运行。没有冻结正式架构。主回归、双策略、额外切分和失败记录见 [验收报告](../v1/reports/stage03/SIMULATION_REPORT.md) 和 [交接](../v1/reports/stage03/STAGE03_HANDOFF.md)。
+[决策](DECISIONS.md)中的 D03-01 和 [D03-03 用户批准](../AI-problem/decision/P-20261212-012__stage03-gate.md)限定本轮。保留四槽 B 优先、同深度 A′、缩槽及 A 等全部回退，保持双策略 5 ns、210 MHz 探索、精度、单次舍入、延迟、吞吐、资源和零差异标准。禁止删反例、覆盖旧证据、擅自上板、发布、合并、升级或开启 Stage 04。保留本机原始资料和用户未跟踪图片。
 
-## 结论和恢复
+## 已执行与变化
 
-REVISE。B 四槽相对时间比 0.735，A′ 与 B 均未到 5 ns。发射、M、F、TLB、CDC/保持、软件装载和官方平台风险详见 [复审](../v1/reports/stage03/REVALIDATE_DECISION.md)。没有硬件通过或创新认定。V01–V13 覆盖按真实子集。P-001 至 011 仍需相应闭环，新增 [012](../AI-problem/problem/P-20261212-012__stage03-gate.md)。保持原输入、精度、同核、单次舍入、零错误、原阈值和所有失败回退。
+[CP-004](context-checkpoints/CP-20261212-004__v1__revision-progress.md)中待回收的实验已经结束。a00cf59 的首轮数据与本轮的 f386c3d、143a31b 分开保存。Verilator、XSIM、参考库、交叉工具、Vivado 2025.2 在 xc7z020clg400-2 完成受控仿真、综合及双策略 OOC 实现。07、08、cut3、queue 从原优化 DCP 补跑 Explore。主回归 163,274,034 次应答、28 组负例和 28 组 XSIM。59 个物理配置分批共用布局。本机核对 1,979 条哈希。详见[报告](../v1/reports/stage03/revision/SIMULATION_REPORT.md)、[反例](../v1/reports/stage03/revision/FAILURES.md)及[验收](ACCEPTANCE.md)。
 
-[当前计划](CURRENT_PLAN.md)为停止等审。没有 Stage 04、升级、合并、上板或迁移权限。保留用户未跟踪图片、本机资料、失败与原始报告，不上传受限数据。原始输出 `v1/artifacts/stage03`。本机追加批次已收尾。校验脚本已对运行记录和 1,211 个文件哈希条目核对。外部 ChatGPT 完整会话和模型切换状态不可验证，来源仅限 Git、本机、用户明示与工具输出。
+D03-04 依据[复审](../v1/reports/stage03/revision/REVALIDATE_DECISION.md)更新对部分原型的判断。静态近旁路、整数 M8、四槽 B 与 A′ 的 5 ns 局部证据成立。B/A′ 配对时间几何均值 0.810196。六拍 FPU 两种策略 WNS −1.418/−1.402 ns，各 14/16 组端点违例。两份布线网表各通过 1,448 笔无 SDF 功能抽查。分离路径、加深流水或调度回退均未消除该阻塞。首轮失败与修订结果各自绑定对应配置，不能跨轮拼接。
+
+## 风险和恢复
+
+[未决问题](BLOCKERS.md)含原 001–011 及新 [P-013](../AI-problem/problem/P-20261213-013__stage03-revision.md)。多端点精确性、PTW、共享存储、CDC 和真实目标 H 尚待核实。九项 ELF 分窗读回不构成完整运行或计分。未完成板测、正式 DUT、Linux、跨机全量重放或独立审查。外部 ChatGPT 历史和模型切换状态不可核实。交互记录为 [PARTIAL](../AI-interaction-memory/INDEX.md)。
+
+恢复时先读[指南](../guide.md)、[项目](PROJECT_STATE.json)、[版本](VERSION_STATE.json)、[计划](CURRENT_PLAN.md)及[修订交接](../v1/reports/stage03/revision/STAGE03_HANDOFF.md)。核对 Git、远端、版本和当前文件。原始输出 `v1/artifacts/stage03/r1` 保留，按[复现说明](../v1/experiments/stage03/README.md)执行 check_reports.py --local。下一步限审查 P-013，后续实施需明确授权。

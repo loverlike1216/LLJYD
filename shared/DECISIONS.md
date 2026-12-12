@@ -25,3 +25,9 @@ v1，来源为 Codex 对证据提交 33c4fc9 的[工程判断](../v1/reports/sta
 ## D03-03 · 2026-12-12 · P-20261212-012 专项修订
 
 [用户明确批准](../AI-problem/decision/P-20261212-012__stage03-gate.md)在 v1 Stage 03 范围继续。已以 SHA-256、版本和问题 ID 核对原文。覆盖前条的等待修订审批，保持 5 ns、精度、延迟、资源和全部失败判退条件。四槽 B 和同深度 A′、其余回退路径均保留。普通分支沿用 codex/stage03-feasibility，基点 a00cf59，不授权 Stage 04。
+
+## D03-04 · 2026-12-13 · 专项修订证据复审
+
+v1。依据 4da2668 的[复审表](../v1/reports/stage03/revision/REVALIDATE_DECISION.md)作出的 Codex 工程判断，未取得外部 ChatGPT 裁决。D03-03 范围内本轮已执行。D03-02 的时序判断保留在其对应提交。静态近旁路、分片乘与单步除、寄存读出四槽 B 和同深度 A′ 有新的 200 MHz 局部证据。保持 B 优先及全部判退，保留静态、单步、小表全刷、逐位与轮转对照。IN-01/02 仍撤出默认。单核集成与创新价值未核准。
+
+六拍浮点两种策略均有多级负建立裕量。时序不接受，维持 REVISE。新增 [P-20261213-013](../AI-problem/problem/P-20261213-013__stage03-revision.md)，OPEN，UTF-8 LF SHA-256 为 `c8dbd63dfcfc735e24edcc2aba6ecd0b3942e21ce8b3f761eca2a9066b57143a`。需裁决下一轮联合改造与多端点验证范围。停止在 Stage 03。

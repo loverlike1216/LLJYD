@@ -27,8 +27,16 @@ Codex 建议 ACCEPT WITH LIMITATIONS，技术路线 PENDING_POC。用户审批�
 - 13 组验证、8 项实验合同、回退和 Stage 04 模块依赖已列出。图源已解析，记录与本机哈希可用 check.py --local 复核。
 - 无正式核、时序实测、赛题签名、操作系统运行或板级性能证据。外部平台与软件链缺口见 [BLOCKERS](BLOCKERS.md)。用户须另行允许 Stage 03。
 
-## 2026-12-12 · v1 Stage 03 当前门禁
+## 2026-12-12 · v1 Stage 03 首轮门禁
 
 **REVISE**。用户已批准 Stage 02 规划及实验，上一节的启动等待已结束。八项独立原型完成受控仿真和筛查，主统计覆盖 28 个仿真变体、32 个物理变体、双策略。确认主回归 163,274,034 次应答、28 个负例、28 组 XSIM、额外 TestFloat、Spike 和 1,211 条本机哈希。证据提交 33c4fc9。详见[报告](../v1/reports/stage03/SIMULATION_REPORT.md)。
 
 四槽 B 负载收益符合相对条件，绝对时序不合格。核内多个单元、系统精确性、实际器件和软件尚有阻塞。A′ 并未通过 200 MHz。没有构成完整合格回退，不准自动进入 Stage 04。原门槛和同核要求不变。
+
+## 2026-12-13 · v1 Stage 03 专项修订门禁
+
+**REVISE**。4da2668 的[验证报告](../v1/reports/stage03/revision/SIMULATION_REPORT.md)和[失败记录](../v1/reports/stage03/revision/FAILURES.md)对应本轮。180 次主运行、163,274,034 次应答、28 组 XSIM 和 28 个输出翻转反例。补充回放 141 条共 261,106,512 次应答，包含重复输入。两份浮点布线网表各过 1,448 笔无 SDF 功能复核。本机 1,979 条哈希复查相符。
+
+- xc7z020clg400-2 OOC 共 59 个物理配置，分批共享布局，按 Default、Explore 较差结果判定。主表 32 个中 10 个满足 5 ns 数值门。静态近旁路 +0.115 ns、M8 +0.118 ns。两者 210 MHz 仍未过。
+- [四槽 B 与 A′](../v1/reports/stage03/revision/DRAIN_PAIRS.csv)在同批 5 ns 下 WNS 分别为 +0.196/+0.048 ns。三组时间比几何均值 0.810196，最差 1.000000，达到 ≤0.95 与 ≤1.05 的原型门。二槽相对门及八槽时序不通过。所有回退继续保留。
+- [完整六拍浮点](../v1/reports/stage03/revision/PARALLEL_PHYSICAL.csv)时序失败。九拍不满足延迟限制，分离路径无法替代完整路径。整核、H、板测与正式软件没有获得通过证据。不得进入 Stage 04。
