@@ -183,18 +183,24 @@ class Smoke:
 
     def spike(self):
         spike_dir = shlex.quote(posix_path(LOCAL / "spike-build-cxx23"))
-        require(LOCAL / "spike-build-cxx23/spike.exe")
+        binary = require(LOCAL / "spike-build-cxx23/spike.exe")
+        if binary.stat().st_size == 0:
+            raise MissingTool("Spike executable is still being linked")
         self.bash("spike-version", f"{spike_dir}/spike --help", marker="Spike RISC-V ISA Simulator")
         for isa, abi in SPIKE_CONFIGURATIONS:
             key = f"{isa}-{abi}"
             program = require(self.path / "ENV-002" / f"{key}.elf")
+            symbols = self.command(f"{key}-symbols", [riscv("nm"), program])
+            endpoint = re.search(r"(?m)^([0-9a-f]{8})\s+\S\s+tohost$", symbols)
+            check(endpoint, f"{key}: missing tohost symbol")
             self.bash(f"{key}-trace",
-                      f"{spike_dir}/spike --isa={isa} -m0x80000000:0x100000 "
+                      f"{spike_dir}/spike --isa={isa} -m0x80000000:0x100000 -l "
                       f"--log-commits --log={key}.trace {shlex.quote(posix_path(program))}",
                       timeout=30)
             trace = require(self.cwd / f"{key}.trace").read_text(encoding="ascii")
-            check(re.search(r"\b0x80000000\b", trace) and "sw " in trace,
-                  f"{key}: missing entry or completion store in trace")
+            check(re.search(r"\b0x80000000\b", trace)
+                  and f"mem 0x{endpoint[1]} 0x00000001" in trace,
+                  f"{key}: missing entry or successful HTIF completion store in trace")
             if "rv32im" in isa:
                 check("mul " in trace and "div " in trace, f"{key}: missing M in trace")
             if "rv32imf" in isa:
