@@ -1,0 +1,11 @@
+/dts-v1/;
+
+/ {
+    compatible = "lljyd,environment-smoke";
+    #address-cells = <1>;
+    #size-cells = <1>;
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0x80000000 0x1000>;
+    };
+};

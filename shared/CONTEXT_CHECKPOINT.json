@@ -1,0 +1,64 @@
+{
+  "checkpoint_id": "CP-20261212-001",
+  "project_id": "LLJYD",
+  "repository": "https://github.com/loverlike1216/LLJYD.git",
+  "branch": "stage01/environment-setup",
+  "base_commit": "496f885460e3c044b5b9fdf1ab29a9d1b6f9cb8a",
+  "head_commit": "b148bf86af4c0637af7cace1be92a7a0a29eeb67",
+  "active_version": "v1",
+  "version_status": "ACTIVE",
+  "current_stage": "Stage 01 / ENVIRONMENT_SETUP",
+  "checkpoint_reason": "Stage 01 verification and handoff",
+  "architecture_ref": "shared/CONTEXT_CHECKPOINT.md",
+  "created_at": "2026-12-12",
+  "status": "VALID",
+  "quality_gate": "ACCEPT WITH LIMITATIONS",
+  "completed": [
+    "Windows portable environment provisioned",
+    "ENV-001 through ENV-008 passed",
+    "SOFTWARE and TOOLS passed in the same fresh run",
+    "Handoff and toolchain locks recorded"
+  ],
+  "next_actions": [
+    "Wait for explicit Stage 02 authorization",
+    "Recheck official resource availability before freezing dependent decisions"
+  ],
+  "active_decisions": [
+    "shared/DECISIONS.md"
+  ],
+  "blockers": [
+    "WSL 2 restart and distro validation pending",
+    "ACT4 Sail reference chain and DUT configuration pending",
+    "Official FPGA platform and contest resources pending"
+  ],
+  "critical_issues": [],
+  "latest_validation": [
+    "v1/artifacts/environment/fresh-20261212-104450/results.json",
+    "v1/reports/environment/RUN_EVIDENCE.json"
+  ],
+  "known_limitations": [
+    "FPGA implementation evidence is for a tool-smoke candidate part",
+    "RT-Thread reference BSP and CoreMark-Pro nine ELFs are build-only",
+    "Vitis project flow remains unverified"
+  ],
+  "do_not_change": [
+    "Preserve user-owned AX7020 materials",
+    "Use active version v1 until user approves migration",
+    "Keep restricted contest and proprietary files out of public Git"
+  ],
+  "invariants": [
+    "Independent smoke test scope",
+    "No CPU architecture freeze in Stage 01",
+    "New stage requires explicit user authorization"
+  ],
+  "open_ai_problems": [
+    "P-20261212-001",
+    "P-20261212-002"
+  ],
+  "evidence_refs": [
+    "v1/reports/environment/ENVIRONMENT_VALIDATION.md",
+    "v1/reports/environment/SIMULATION_REPORT.md",
+    "v1/reports/environment/RUN_EVIDENCE.json"
+  ],
+  "resume_from": "v1/reports/environment/STAGE01_HANDOFF.md"
+}

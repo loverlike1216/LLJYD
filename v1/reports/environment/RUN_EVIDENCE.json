@@ -1,0 +1,88 @@
+{
+  "project_id": "LLJYD",
+  "version": "v1",
+  "stage": "ENVIRONMENT_SETUP",
+  "run_date": "2026-12-12",
+  "confirmed_source_commit": "b148bf86af4c0637af7cace1be92a7a0a29eeb67",
+  "launch": "pwsh -NoProfile -File v1/scripts/reproduce.ps1",
+  "exit_code": 0,
+  "local_artifact_directory": "v1/artifacts/environment/fresh-20261212-104450",
+  "results": {
+    "ENV-001": {
+      "status": "PASS",
+      "elapsed_seconds": 12.406,
+      "commands": 4,
+      "expected_failures": 0
+    },
+    "ENV-002": {
+      "status": "PASS",
+      "elapsed_seconds": 2.969,
+      "commands": 48,
+      "expected_failures": 0
+    },
+    "ENV-003": {
+      "status": "PASS",
+      "elapsed_seconds": 2.984,
+      "commands": 13,
+      "expected_failures": 0
+    },
+    "ENV-004": {
+      "status": "PASS",
+      "elapsed_seconds": 315.766,
+      "commands": 66,
+      "expected_failures": 0
+    },
+    "ENV-005": {
+      "status": "PASS",
+      "elapsed_seconds": 0.296,
+      "commands": 2,
+      "expected_failures": 1
+    },
+    "ENV-006": {
+      "status": "PASS",
+      "elapsed_seconds": 170.25,
+      "commands": 4,
+      "expected_failures": 0
+    },
+    "ENV-007": {
+      "status": "PASS",
+      "elapsed_seconds": 0.391,
+      "commands": 3,
+      "expected_failures": 2
+    },
+    "SOFTWARE": {
+      "status": "PASS",
+      "elapsed_seconds": 140.719,
+      "commands": 2,
+      "expected_failures": 0
+    },
+    "TOOLS": {
+      "status": "PASS",
+      "elapsed_seconds": 4.875,
+      "commands": 17,
+      "expected_failures": 0
+    }
+  },
+  "env_008": "PASS",
+  "quality_gate": "ACCEPT WITH LIMITATIONS",
+  "sha256_relative_to_artifact_directory": {
+    "results.json": "67ecc5aeb18655bc0a72f71c764108ac297bef3da5c153d81bea4d02afa2d550",
+    "ENV-001/counter.vcd": "514fec47eff97054a5c03d647edb595cf90ff6c975545b74d378d13435f7eba5",
+    "ENV-001/counter-coverage.dat": "f5524e332520c0e1754a43d599d38cb5956911554860caf88099a743a56a28cf",
+    "ENV-002/rv32imf_zicsr-ilp32f.elf": "ca7ad981d8567894c046a11e67dbc268faca50dcd0ba92690514735b35e74609",
+    "ENV-003/rv32imf_zicsr-ilp32f.trace": "3b6a931dd828c5e88fac90ce9f70b671cc0984d132235c398c9e28a1837f76f6",
+    "ENV-004/ieee-directed.log": "4cbbb9da23e0bea1dc1ea2135ec9adc871ec23da7ffbf7e163b71261224d1909",
+    "ENV-004/f32_mulAdd-slow-reference.log": "b8b7f10779ac2ff5676a3b16a0c63d900d2c662e272ed7f51c00ff386cc9ef22",
+    "ENV-005/image-verification.json": "4f85d2fa1b888ad6f6da5d713cc901ea33566f7d367d817b39b801fc11954136",
+    "ENV-006/xsim_counter.vcd": "cbb7fafdf69ddb791b57533f08c524ac45ed912047a9e7bf71623ffcf50e2c00",
+    "ENV-006/installed_parts.txt": "12a19c723fa95f8b078be8647ab59aacebd0f6db788685668a9fdb77961a9f7e",
+    "ENV-006/route_status.rpt": "a339d24cc1d91b8efa39a7c6eb3e88fa5056800904125a01bb871406eabd23a0",
+    "ENV-006/timing_summary.rpt": "1fb4b956932522062d166811330421a4dfad24c459873ee38698ee0af0912d52",
+    "ENV-006/utilization.rpt": "e33309ee1d6a54ba8fca7a60391ef37e498643f35b29eefbb0a1cdb36f1be167",
+    "ENV-006/counter-routed.dcp": "4b581841c6f30157e49ae25258eff4a828cce305f12051456649320eef2c31c5",
+    "ENV-007/rtl-expected-failure.log": "9b26abea3ae67b884ea9b783d9ff039a6604301f2bd8a4fd22090d5ebef4ee83",
+    "SOFTWARE/rtthread-gd32vf103.elf": "5f8a93f6989798667b3c6da145f893af30e2f4f6431a26fda092dcd87ed848f0",
+    "SOFTWARE/coremark-image.json": "c2b4ef0f8966e0b72d5ff07806e787435fa356b37c39499df8b916334698a4e5",
+    "TOOLS/z3-unsat.log": "0780b4e2af99bfa55dcdbc1acc86c95a347b161df44f1955678492470bcb4002"
+  }
+}
