@@ -1,0 +1,13 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+bank1,0,Default,c0,lane0/launch_reg[14]/C,lane0/dut/converted_reg[18]/D,14.806,4.659,31.467,10.147,68.533
+bank1,1,Default,c1,lane1/launch_reg[18]/C,lane1/dut/converted_reg[17]/D,14.347,3.686,25.693,10.661,74.307
+bank1,2,Default,c2,lane2/launch_reg[19]/C,lane2/dut/converted_reg[19]/D,14.310,3.953,27.624,10.357,72.376
+bank1,3,Default,c3,lane3/launch_reg[1]/C,lane3/dut/converted_reg[8]/D,13.890,3.813,27.452,10.077,72.548
+bank1,4,Default,c4,lane4/launch_reg[15]/C,lane4/dut/converted_reg[3]/D,14.137,4.536,32.086,9.601,67.914
+bank1,5,Default,c5,lane5/launch_reg[18]/C,lane5/dut/converted_reg[5]/D,14.572,3.544,24.321,11.028,75.679
+bank1,0,Explore,c0,lane0/launch_reg[8]/C,lane0/dut/converted_reg[18]/D,14.858,4.659,31.356,10.199,68.644
+bank1,1,Explore,c1,lane1/launch_reg[26]/C,lane1/dut/converted_reg[7]/D,14.637,4.549,31.080,10.088,68.920
+bank1,2,Explore,c2,lane2/launch_reg[16]/C,lane2/dut/converted_reg[19]/D,14.280,4.503,31.535,9.777,68.465
+bank1,3,Explore,c3,lane3/launch_reg[10]/C,lane3/dut/converted_reg[4]/D,14.194,3.899,27.470,10.295,72.530
+bank1,4,Explore,c4,lane4/dut/hi_reg[e][1]/C,lane4/dut/divresult_reg[0]/R,13.675,5.078,37.132,8.597,62.868
+bank1,5,Explore,c5,lane5/launch_reg[16]/C,lane5/dut/converted_reg[29]/D,14.492,3.768,26.001,10.724,73.999

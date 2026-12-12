@@ -1,0 +1,13 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+bank2,0,Default,c0,lane0/dut/head_reg[0]/C,lane0/dut/regs_reg_0_63_3_5/RAMB/I,5.425,1.679,30.951,3.746,69.049
+bank2,1,Default,c1,lane1/dut/written_reg[17]/C,lane1/dut/val_reg_0_3_24_29/RAMC_D1/I,4.944,2.447,49.490,2.497,50.510
+bank2,2,Default,c2,lane2/launch_reg[102]/C,lane2/dut/val_reg_0_1_24_29/RAMC_D1/I,5.246,2.662,50.746,2.584,49.254
+bank2,3,Default,c3,lane3/dut/head_reg[2]/C,lane3/dut/regs_reg_0_63_3_5/RAMA/I,5.691,1.616,28.397,4.075,71.604
+bank2,4,Default,c4,lane4/dut/written_reg[40]/C,lane4/dut/val_reg_0_3_24_29/RAMC_D1/I,5.029,2.474,49.194,2.555,50.806
+bank2,5,Default,c5,lane5/dut/written_reg[29]/C,lane5/dut/val_reg_0_3_24_29/RAMC_D1/I,5.295,2.671,50.444,2.624,49.556
+bank2,0,Explore,c0,lane0/dut/head_reg[0]/C,lane0/dut/regs_reg_0_63_3_5/RAMB/I,5.093,1.510,29.646,3.583,70.354
+bank2,1,Explore,c1,lane1/dut/written_reg[23]/C,lane1/dut/val_reg_0_3_24_29/RAMC_D1/I,5.128,2.508,48.912,2.620,51.088
+bank2,2,Explore,c2,lane2/launch_reg[102]/C,lane2/dut/val_reg_0_1_24_29/RAMC_D1/I,5.110,2.658,52.014,2.452,47.986
+bank2,3,Explore,c3,lane3/dut/head_reg[1]/C,lane3/dut/regs_reg_0_63_0_2/RAMB/I,5.247,1.818,34.651,3.429,65.349
+bank2,4,Explore,c4,lane4/dut/written_reg[30]/C,lane4/dut/val_reg_0_3_24_29/RAMC_D1/I,4.961,2.424,48.860,2.537,51.140
+bank2,5,Explore,c5,lane5/launch_reg[103]/C,lane5/dut/val_reg_0_3_24_29/RAMC_D1/I,5.049,2.565,50.806,2.484,49.194

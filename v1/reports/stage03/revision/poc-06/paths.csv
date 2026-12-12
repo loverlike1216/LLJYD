@@ -1,0 +1,5 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+bank2,0,Default,c0,lane0/dut/mem_reg[0]/C,lane0/dut/y_reg[35]/D,4.644,1.587,34.174,3.057,65.826
+bank2,1,Default,c1,lane1/dut/va_reg[12]/C,lane1/dut/y_reg[54]/D,4.649,1.862,40.055,2.787,59.945
+bank2,0,Explore,c0,lane0/dut/arg_reg[1]/C,lane0/dut/y_reg[59]/D,4.647,1.576,33.915,3.071,66.085
+bank2,1,Explore,c1,lane1/dut/arg_reg[1]/C,lane1/dut/y_reg[36]/D,4.968,1.533,30.858,3.435,69.142

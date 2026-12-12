@@ -1,0 +1,13 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+bank2,0,Default,c0,lane0/dut/head_reg[1]/C,lane0/dut/mem_reg_0_255_2_2/RAMS64E_A/WE,4.978,1.178,23.666,3.800,76.334
+bank2,1,Default,c1,lane1/dut/head_reg[1]/C,lane1/dut/mem_reg_0_255_2_2/RAMS64E_A/WE,5.066,1.284,25.347,3.782,74.653
+bank2,2,Default,c2,lane2/dut/addr_reg_0_1_0_5/RAMA/CLK,lane2/dut/mem_reg_0_255_2_2/RAMS64E_A/WE,4.989,1.793,35.937,3.196,64.063
+bank2,3,Default,c3,lane3/dut/live_reg[4]/C,lane3/sampled_reg[65]/D,5.525,1.168,21.139,4.357,78.861
+bank2,4,Default,c4,lane4/dut/head_reg[1]/C,lane4/dut/mem_reg_0_255_1_1/RAMS64E_A/WE,5.123,1.178,22.993,3.945,77.007
+bank2,5,Default,c5,lane5/dut/head_reg[1]/C,lane5/dut/mem_reg_0_255_0_0/RAMS64E_A/WE,5.081,1.284,25.272,3.797,74.728
+bank2,0,Explore,c0,lane0/dut/head_reg[1]_replica/C,lane0/dut/mem_reg_0_255_1_1/RAMS64E_A/WE,4.882,1.178,24.131,3.704,75.869
+bank2,1,Explore,c1,lane1/dut/head_reg[1]_replica/C,lane1/dut/mem_reg_0_255_3_3/RAMS64E_A/WE,4.990,1.178,23.607,3.812,76.393
+bank2,2,Explore,c2,lane2/dut/addr_reg_0_1_0_5/RAMA_D1/CLK,lane2/dut/mem_reg_0_255_3_3/RAMS64E_A/WE,4.663,1.606,34.439,3.057,65.561
+bank2,3,Explore,c3,lane3/dut/head_reg[0]/C,lane3/dut/wb_data_reg[1]/D,5.087,1.526,30.000,3.561,70.000
+bank2,4,Explore,c4,lane4/dut/head_reg[0]_replica/C,lane4/dut/mem_reg_0_255_1_1/RAMS64E_A/WE,4.992,1.181,23.657,3.811,76.343
+bank2,5,Explore,c5,lane5/dut/head_reg[1]_replica_1/C,lane5/dut/mem_reg_0_255_0_0/RAMS64E_A/WE,4.992,1.178,23.599,3.814,76.401

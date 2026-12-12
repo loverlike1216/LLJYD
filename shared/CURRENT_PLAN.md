@@ -1,5 +1,7 @@
-# 当前执行位置
+# v1 Stage 03 专项修订 · 已停止
 
-1. Stage 01 已合并，Stage 02 已获本轮用户授权，完成[输入核查](../v1/reports/planning/BASELINE_AUDIT.md)、[路线比较](../v1/docs/planning/ARCHITECTURE_TRADEOFF.md)和[交接](../v1/reports/planning/STAGE02_HANDOFF.md)。
-2. **停止在 Stage 02**。等待用户对候选方案、八项实验边界和是否进入 Stage 03 的明确意见。尚未开展独立 POC。正式决策见 [DECISIONS](DECISIONS.md)，候选见[问题索引](PLANNING_PROBLEMS.md)。
-3. 若另获批准，在现有 v1 下依 [POC 计划](../v1/docs/planning/STAGE03_POC_PLAN.md)开展实验，先核对平台变更和工具，分别验证 A′、B 及回退。不授权自动开始 Stage 04、硬件连接或 Linux 启动。
+D03-03 授权的八项独立原型、补充联测、仿真和双策略物理检查已收尾。结果见[交接](../v1/reports/stage03/revision/STAGE03_HANDOFF.md)。本轮结论 REVISE。
+
+1. 审查 [P-013](../AI-problem/problem/P-20261213-013__stage03-revision.md) 的六拍浮点多级违例、近远路径分工和乘积重排选项。明确下一轮的授权范围与多单元同时返回验证边界。
+2. 若获得授权，先按[检查点](CONTEXT_CHECKPOINT.md)核对源码与原始日志。复现需另备空输出目录，保留现有 r1 与全部反例。维持 5 ns、210 MHz 探索、精度、资源、延迟和所有回退。
+3. 当前不执行后续方案。未经明确批准不得冻结架构、进入 Stage 04、合并、升级版本或上板。

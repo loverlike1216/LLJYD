@@ -1,0 +1,7 @@
+path,slack,source,destination,sha256
+prediction-Default.rpt,-0.606,launch_reg[33]/C,dut/r_reg[pred][22]_srl4/D,2dff2b0fc124dd41d8eb07d8a2cac7e3ed46c2371adb1dd7a0e8c7af4c237e7d
+prediction-Explore.rpt,-0.487,launch_reg[34]/C,dut/r_reg[pred][22]_srl4/D,9e3808d249ea93b04075d8fa2b9508807ebca263da1f3cd7b45aa8b0f617efc6
+redirect-Default.rpt,-1.269,dut/ra_reg[0]/C,dut/recovery_reg[1]/D,69c365a2ddefb1654ae4bab90b7f5d1daf732f76363ee023116ce8574e5c79f1
+redirect-Explore.rpt,-0.948,dut/ra_reg[5]/C,dut/recovery_reg[0]/D,708fa9aeb6e4d47c60912aa59ea267fe04f8f2626e8b0b54249888876f04587c
+rx-Default.rpt,-0.344,dut/r_reg[ctl][15]/C,dut/ra_reg[16]/R,c3017ca5c2128ee3c6ae42445c73be2d4be71735b6adefd861e60c3d018ca0d1
+rx-Explore.rpt,-0.588,dut/r_reg[ctl][14]/C,dut/ra_reg[17]/D,b119276ff9ebdef0ddd71d4cd3a860fe6dd2d358e5b90898dd113e250e5eb488

@@ -1,0 +1,11 @@
+V,strategy,WNS,TNS,WHS,THS,WPWS,TPWS,LUT,FF,RAMB36eq,DSP,dut_lut,dut_ff,start,end,delay,logic,route
+0,Default,-2.214,-241.059,0.101,0.0,1.646,0.0,2836,1321,0.0,2,2640,1146,lane0/dut/f/u_reg[cap][74]/C,lane0/dut/f/fin_reg[sticky]/D,7.172,1.324,5.848
+1,Default,-1.403,-140.944,0.098,0.0,1.646,0.0,2948,1706,0.0,2,2753,1524,lane1/dut/f/second_reg[neg]/C,lane1/dut/f/converted_reg[5]/D,6.359,3.314,3.045
+2,Default,-0.127,-0.409,0.101,0.0,2.0,0.0,1003,323,0.0,4,807,210,lane2/dut/m/quo_reg[0]/C,lane2/dut/m/shortcut_reg[10]/D,5.082,1.522,3.560
+3,Default,-0.073,-0.073,0.048,0.0,1.37,0.0,979,836,0.0,0,784,627,lane3/dut/issue_probe/ra_reg[3]/C,lane3/dut/issue_probe/qmiss_reg/D,5.030,2.862,2.168
+4,Default,-0.342,-6.175,0.059,0.0,1.37,0.0,1242,932,0.0,0,1046,755,lane4/dut/issue_probe/train_pc_reg[1]/C,lane4/dut/issue_probe/bht_reg_0_127_0_0/DP.HIGH/I,4.665,1.602,3.063
+0,Explore,-1.885,-219.133,0.101,0.0,1.646,0.0,2856,1330,0.0,2,2660,1155,lane0/dut/f/u_reg[bits][53]/C,lane0/dut/f/fin_reg[sticky]/D,6.842,1.324,5.518
+1,Explore,-1.241,-135.222,0.098,0.0,1.646,0.0,2974,1708,0.0,2,2779,1526,lane1/dut/f/second_reg[neg]_replica/C,lane1/dut/f/converted_reg[17]/D,6.198,3.228,2.970
+2,Explore,-0.176,-0.176,0.101,0.0,2.0,0.0,1004,323,0.0,4,809,210,lane2/launch_reg[31]/C,lane2/dut/m/hl_reg/A[15],1.970,0.379,1.591
+3,Explore,-0.153,-0.588,0.048,0.0,1.37,0.0,980,836,0.0,0,784,627,lane3/dut/issue_probe/ra_reg[7]/C,lane3/dut/issue_probe/qmiss_reg/D,5.111,2.445,2.666
+4,Explore,-0.352,-5.612,0.059,0.0,1.37,0.0,1247,942,0.0,0,1051,761,lane4/dut/issue_probe/train_pc_reg[2]_replica_1/C,lane4/dut/issue_probe/bht_reg_128_255_1_1/DP.HIGH/WE,4.843,1.531,3.312

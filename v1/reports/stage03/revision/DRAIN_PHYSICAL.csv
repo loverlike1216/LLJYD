@@ -1,0 +1,9 @@
+V,strategy,WNS,TNS,WHS,THS,WPWS,TPWS,LUT,FF,RAMB36eq,DSP,dut_lut,dut_ff,start,end,delay,logic,route
+0,Default,0.048,0.0,0.068,0.0,1.37,0.0,1015,719,0.0,0,819,569,lane0/dut/head_reg[0]/C,lane0/dut/store_addr_reg[0]_rep__1/CE,4.709,0.904,3.805
+1,Default,0.196,0.0,0.085,0.0,1.37,0.0,1019,702,0.0,0,824,552,lane1/dut/load_addr_reg_rep_rep[1]/C,lane1/dut/load_byte_reg[4]/R,4.377,1.110,3.267
+2,Default,0.409,0.0,0.066,0.0,1.37,0.0,956,671,0.0,0,764,521,lane2/launch_reg[195]/C,lane2/dut/dirty_reg[86]/D,4.546,0.538,4.008
+3,Default,-0.568,-3.106,0.078,0.0,1.37,0.0,1187,759,0.0,0,993,609,lane3/dut/delay_q_reg[1][3]/C,lane3/sampled_reg[64]/D,5.523,1.219,4.304
+0,Explore,0.283,0.0,0.059,0.0,1.37,0.0,1020,719,0.0,0,824,569,lane0/dut/dirty_reg[37]/C,lane0/dut/load_byte_reg[4]/R,4.290,0.904,3.386
+1,Explore,0.293,0.0,0.074,0.0,1.37,0.0,1020,703,0.0,0,825,552,lane1/dut/load_addr_reg_rep_rep[1]/C,lane1/dut/load_byte_reg[4]/R,4.280,1.473,2.807
+2,Explore,0.215,0.0,0.072,0.0,1.37,0.0,957,671,0.0,0,764,521,lane2/launch_reg[195]/C,lane2/dut/dirty_reg[23]/D,4.742,0.538,4.204
+3,Explore,-0.19,-0.643,0.083,0.0,1.37,0.0,1193,769,0.0,0,999,618,lane3/dut/delay_q_reg[4][0]/C,lane3/sampled_reg[64]/D,5.147,1.219,3.928

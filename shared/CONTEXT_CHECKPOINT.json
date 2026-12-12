@@ -3,11 +3,11 @@
   "project_name": "LLJYD",
   "repository": "https://github.com/loverlike1216/LLJYD.git",
   "workspace_path": "E:\\Codex_project\\JYD",
-  "branch": "stage02/technical-planning",
-  "base_commit": "6b1ae90981f220f2da13f81524342e9effc284df",
+  "branch": "codex/stage03-feasibility",
+  "base_commit": "c278e4abc61c4db3797768c2866b70327610d5c4",
   "active_version": "v1",
-  "current_stage": "Stage 02 / TECHNICAL_PLANNING",
-  "route_status": "PENDING_POC",
+  "current_stage": "Stage 03 / FEASIBILITY",
+  "route_status": "REVISE_NO_FREEZE",
   "open_ai_problems": [
     "P-20261212-001",
     "P-20261212-002",
@@ -19,59 +19,122 @@
     "P-20261212-008",
     "P-20261212-009",
     "P-20261212-010",
-    "P-20261212-011"
+    "P-20261212-011",
+    "P-20261213-013"
   ],
   "critical_issues": [],
-  "checkpoint_id": "CP-20261212-002",
+  "status": "VALID",
+  "default_branch": "main",
+  "stage01_pull_request": "https://github.com/loverlike1216/LLJYD/pull/1",
+  "stage01_merged": true,
+  "latest_context_checkpoint": "CP-20261213-005",
+  "checkpoint_commit": "4da26680264cfea97ce21d27dc5d067717454f67",
+  "checkpoint_status": "VALID",
+  "stage_outcome": "REVISE",
+  "chat_source_name": null,
+  "feature_slug": "stage03-feasibility",
+  "feature_path": "v1/experiments/stage03",
+  "worktree_mode": "existing-version-work",
+  "scope": "Eight independent experiments, no Stage 04",
+  "merge_target": "stage02/technical-planning",
+  "boundary_check": "PASS",
+  "blocking_issues": [
+    "Six-cycle FPU setup fails at 5 ns on both strategies",
+    "Precise integrated retirement, concurrent returns, MMU and shared memory not proven",
+    "Target device, CDC, board and nine full software runs outstanding",
+    "Independent review and user authorization for further work required"
+  ],
+  "next_action": "STOPPED_AFTER_STAGE03_REVISION. Review P-20261213-013. No Stage 04.",
+  "stage02_pull_request": "https://github.com/loverlike1216/LLJYD/pull/2",
+  "stage02_pr_at_handoff": "OPEN_DRAFT",
+  "stage02_handoff_commit": "775236c9d10825fbbed8e36a01819f94bf15ea87",
+  "stage03_pull_request": "https://github.com/loverlike1216/LLJYD/pull/3",
+  "stage03_pr_at_handoff": "OPEN_DRAFT",
+  "stage04_authorized": false,
+  "revision_base": "a00cf5965be161f74125a5461576cbc4bd2bcf0d",
+  "checkpoint_id": "CP-20261213-005",
+  "head_commit": "4da26680264cfea97ce21d27dc5d067717454f67",
+  "quality_gate": "REVISE",
   "version_status": "ACTIVE",
-  "checkpoint_reason": "Technical planning handoff before user approval",
-  "head_commit": "1e66cb771f4aba9af9d14cba52a7f8491e3d4f6b",
-  "quality_gate": "ACCEPT WITH LIMITATIONS",
-  "architecture_ref": "v1/docs/planning/SYSTEM_ARCHITECTURE.md",
+  "created_at": "2026-12-13T00:45:05+08:00",
+  "created_by": "Codex",
+  "source_of_truth": "repository",
+  "checkpoint_reason": "End of Stage 03 revision under P-20261212-012",
+  "previous_checkpoint": "CP-20261212-004",
+  "architecture_ref": "v1/reports/stage03/revision/REVALIDATE_DECISION.md",
   "completed": [
-    "Reconciled PR #1 merge and Stage 01 evidence",
-    "Rechecked public requirements and tool limitations",
-    "Repeated isolated SP build and static ELF analysis",
-    "Proposed architecture, verification matrix, risks, experiments and review packet"
+    "Eight revised prototypes with reference checks",
+    "Paired Vivado OOC implementation, XSIM functional netlist replay and cancellation fault injection",
+    "Quantitative review and issue P-20261213-013"
   ],
   "next_actions": [
-    "Stop at Stage 02. Await user review and explicit Stage 03 authorization.",
-    "Review problems 003-011 against evidence before freezing anything"
+    "STOPPED_AFTER_STAGE03_REVISION. Review P-20261213-013. No Stage 04."
   ],
   "active_decisions": [
-    "shared/DECISIONS.md"
+    "D02-02",
+    "D02-03",
+    "D03-01",
+    "D03-03",
+    "D03-04"
   ],
   "blockers": [
-    "User approval required before Stage 03",
-    "Target hardware, official workbench and Linux spec missing",
-    "WSL runtime and ACT4/Sail pending",
-    "Benchmark precision and runtime validation pending"
-  ],
-  "latest_validation": [
-    "v1/reports/planning/WORKLOAD_STATIC.json",
-    "v1/reports/planning/BOUNDS.json",
-    "v1/scripts/planning/check.py"
+    "Six-cycle FPU setup fails at 5 ns on both strategies",
+    "Precise integrated retirement, concurrent returns, MMU and shared memory not proven",
+    "Target device, CDC, board and nine full software runs outstanding",
+    "Independent review and user authorization for further work required"
   ],
   "known_limitations": [
-    "No DUT, timing result, official FPGA profile or Linux proof",
-    "No independent Stage 02 sign-off"
+    "OOC xc7z020clg400-2 only, no SDF netlist timing simulation",
+    "No integrated DUT or hardware execution",
+    "Repeated supplementary stimuli, no cross-machine full replay",
+    "No Stage 04 authorization"
   ],
   "do_not_change": [
-    "Original AX7020 materials and local user files",
-    "Stage 01 test evidence and software inputs",
-    "Version and stage without user approval"
+    "v1",
+    "User assets and prior evidence",
+    "No merge or Stage 04",
+    "Do not relax thresholds"
   ],
   "invariants": [
-    "One maintained core",
-    "National CPU, IP and configuration identical across images",
-    "No public redistribution of restricted materials"
+    "Single national configuration",
+    "Original workloads",
+    "Exact results and single rounding",
+    "Four-slot B first, blocking A-prime and all fallbacks retained",
+    "5 ns with both strategies, 210 MHz exploration"
+  ],
+  "latest_validation": [
+    "163274034 main responses, 28 negative tests and 28 XSIM sets",
+    "141 supplementary runs with repeated inputs",
+    "59 physical variants, 2 strategies, shared placement",
+    "FPU WNS -1.418 / -1.402 ns",
+    "B/A-prime geometric mean 0.810196",
+    "1979 local hash checks"
   ],
   "evidence_refs": [
-    "v1/reports/planning/BASELINE_AUDIT.md",
-    "v1/reports/planning/WORKLOAD_ANALYSIS.md",
-    "shared/PLANNING_PROBLEMS.md"
+    "v1/reports/stage03/revision/STAGE03_HANDOFF.md",
+    "v1/reports/stage03/revision/SIMULATION_REPORT.md",
+    "v1/reports/stage03/revision/REVALIDATE_DECISION.md",
+    "v1/reports/stage03/revision/FAILURES.md",
+    "v1/reports/stage03/revision/SUMMARY.csv",
+    "v1/reports/stage03/revision/DRAIN_PAIRS.csv",
+    "v1/reports/stage03/revision/PARALLEL_PHYSICAL.csv",
+    "v1/reports/stage03/revision/FPU_PATHS.csv",
+    "v1/reports/stage03/revision/REVISION_HASHES.csv",
+    "v1/reports/stage03/revision/EXTRA_HASHES.csv",
+    "AI-problem/problem/P-20261213-013__stage03-revision.md"
   ],
-  "resume_from": "v1/reports/planning/STAGE02_HANDOFF.md",
-  "created_at": "2026-12-12",
-  "status": "VALID"
+  "evidence_sha256_utf8_lf": {
+    "v1/reports/stage03/revision/STAGE03_HANDOFF.md": "d0dd4ce4f3f9ed0e7ece35ffa42ed0e2d1911264e083c0c5a2a4d43e42db4648",
+    "v1/reports/stage03/revision/SIMULATION_REPORT.md": "1a621da8c26e4df6530932b6a329aeaf76b1ee86245bcb3d896081c68bad16a1",
+    "v1/reports/stage03/revision/REVALIDATE_DECISION.md": "a3e6c7a03b288f6f96c83135039fc35053af1d8beaffacabb658273fab296c6d",
+    "v1/reports/stage03/revision/FAILURES.md": "b4fa9437710f30999e29797a5607a2ace09cdbba345fd01236cd02e66d10ce6f",
+    "v1/reports/stage03/revision/SUMMARY.csv": "ca8681ce8e54a31d762e3c20ec704d57007b7717c4ecce425b021f2ef8f2dc42",
+    "v1/reports/stage03/revision/DRAIN_PAIRS.csv": "cb65c6fc948d50c6cf62f7f9562cb4eff981e764766a1a97dd69ef33432c1e63",
+    "v1/reports/stage03/revision/PARALLEL_PHYSICAL.csv": "a8bb5631092e148766fae83f9a575a4916bf2d4ecd32a434c5306691067af2b1",
+    "v1/reports/stage03/revision/FPU_PATHS.csv": "562b45fe24780c2b83fb63bdba10dd5e729673e417d06efe89398ea3407c1315",
+    "v1/reports/stage03/revision/REVISION_HASHES.csv": "c2f25f680791ca2d18b6edd4d22801bd02bffa07be7bbd86cea7ebcf1ec8e648",
+    "v1/reports/stage03/revision/EXTRA_HASHES.csv": "b8cd15cf923c1207548301fdff665264384378cee6fd8a43bf26caa4dfb754e1",
+    "AI-problem/problem/P-20261213-013__stage03-revision.md": "c8dbd63dfcfc735e24edcc2aba6ecd0b3942e21ce8b3f761eca2a9066b57143a"
+  },
+  "resume_from": "v1/reports/stage03/revision/STAGE03_HANDOFF.md"
 }

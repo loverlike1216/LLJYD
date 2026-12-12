@@ -1,0 +1,9 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+impl1,0,Default,cpu,launch_reg[97]/C,dut/sram_reg_8/WEA[0],3.846,0.982,25.533,2.864,74.467
+impl1,0,Default,peripheral,dut/tx/rp_reg[1]/C,dut/cmp_reg[61]/D,6.506,2.949,45.328,3.557,54.672
+impl1,0,Explore,cpu,launch_reg[97]/C,dut/sram_reg_8/WEA[0],4.013,0.982,24.472,3.031,75.528
+impl1,0,Explore,peripheral,dut/tx/rp_reg[0]/C,dut/cmp_reg[61]/D,5.343,2.843,53.207,2.500,46.793
+impl2,0,Default,cpu,launch_reg[99]/C,dut/sram_reg_2/WEA[0],3.881,0.799,20.586,3.082,79.414
+impl2,0,Default,peripheral,dut/mtime_reg[0]/C,dut/payload_reg[49]/R,5.034,1.828,36.316,3.206,63.684
+impl2,0,Explore,cpu,launch_reg[99]/C,dut/sram_reg_0/WEA[0],3.789,0.799,21.088,2.990,78.912
+impl2,0,Explore,peripheral,dut/FSM_sequential_peripheral_reg[0]/C,dut/cmp_reg[0]/CE,5.523,0.874,15.826,4.649,84.174
