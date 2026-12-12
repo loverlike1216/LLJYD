@@ -25,7 +25,7 @@ for side in [-1,0,1]:
   result=forward(q,r,b,0,True)
   assert (result==(q*8,t))==(side<0)
  stats['t_minus_16q_plus_1_'+str(side)]=65536
-out=Path(__file__).resolve().parents[2]/'reports/stage03/poc-07'
+out=Path(__file__).resolve().parents[2]/'reports/stage03/revision/poc-07'
 out.mkdir(parents=True,exist_ok=True)
 (out/'bounds.json').write_text(json.dumps(dict(seed=20307,python_only=stats),indent=2)+'\n')
 print('BOUNDARY_CHECKED',sum(stats.values()))

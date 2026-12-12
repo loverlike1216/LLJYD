@@ -3,7 +3,7 @@ set -euo pipefail
 v=$(cd "$(dirname "$0")/../.." && pwd -P)
 cm="$v/env/.local/coremark-pro"
 export PATH="$v/env/.local/xpack-riscv-none-elf-gcc-15.2.0-1/bin:$PATH"
-cd "$v/artifacts/stage03/poc-08"
+cd "$v/artifacts/stage03/r1/poc-08"
 out=$(mktemp -d "$PWD/software.XXXXXX")
 export TMPDIR="$out"
 echo "$out"

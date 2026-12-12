@@ -8,12 +8,12 @@ foreach strat {Default Explore} {
   report_timing_summary -max_paths 1 -file cq-$strat-$ns.rpt
  }
  close_design
- open_checkpoint $art/poc-01/impl1/v2/$strat/routed.dcp
- set cells [get_cells -hier -filter {IS_SEQUENTIAL == 1}]
+ open_checkpoint $art/poc-01/bank2/$strat/routed.dcp
+ set cells [get_cells -hier -filter {IS_SEQUENTIAL == 1 && NAME =~ lane2/*}]
  set fp [open cells-$strat.txt w]
  foreach c $cells {puts $fp $c}
  close $fp
- foreach {name src dst} {rx *r_reg* *ra_reg* prediction *launch_reg* *pred* redirect *ra_reg* *recovery_reg*} {
+ foreach {name src dst} {rx *r_reg* *ra_reg* prediction *launch_reg* *pred* redirect *qpc_reg* *recovery_reg*} {
   set start [filter $cells "NAME =~ $src"]
   set end [filter $cells "NAME =~ $dst"]
   if {[llength $start] && [llength $end]} {

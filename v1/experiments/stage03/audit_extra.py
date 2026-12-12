@@ -76,7 +76,7 @@ for line in text(art/'edges.log').splitlines():
  f=d/f'v{var}-{mode}.log'
  assert digest(f)==h2 and 'RTL_MATCH '+count in text(f);add(f)
 add(art/'edges.log')
-for n,batch in enumerate(['impl1','impl2','bank1','bank2','bank2','bank1','bank1','impl2'],1):
+for n,batch in enumerate(['bank2']*7+['impl2'],1):
  root=local(n)/batch
  if not (root/'done.txt').exists() and '--verify' not in sys.argv:continue
  assert 'exit 0' in text(root/'done.txt') and 'BATCH_DONE' in text(root/'console.log')
@@ -86,7 +86,7 @@ for n,batch in enumerate(['impl1','impl2','bank1','bank2','bank2','bank1','bank1
    wd=root/'v0'/st
    assert not re.search('^CDC-\\d+ +Critical',text(wd/'cdc.rpt'),re.M)
    assert 'Slack (MET)' in text(wd/'skew.rpt') and 'Slack (VIOLATED)' not in text(wd/'skew.rpt')
-for tag in ['r5.log','r5fix.log','r7268.log','r341.log','software.log','refine2/console.log']:
+for tag in ['r21.log','r3.log','r45.log','r768.log','software.log','refine2/console.log']:
  if (art/tag).exists():add(art/tag)
 def series(f):
  return [local(5)/s.split('\\')[-1] for s in text(f).splitlines() if s.startswith('05 ')]

@@ -27,6 +27,7 @@ foreach v [lrange $argv 4 end] {
    cd $strategy
    place_design -directive $strategy
    # Paired placement and routing directives, same optimized netlist.
+   if {$strategy=="Explore"} {phys_opt_design -directive Explore}
    route_design -directive $strategy
    write_checkpoint -force routed.dcp
    report_utilization -file util.rpt

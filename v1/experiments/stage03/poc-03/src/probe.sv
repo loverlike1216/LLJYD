@@ -5,14 +5,32 @@ module probe #(parameter integer V=0)(
  typedef struct packed {logic s,z,inf,nan,sn;exp_t e;logic [23:0] m;} fp;
  typedef struct packed {logic bypass;logic [36:0] bits;logic [2:0] rm;logic s;exp_t e;} meta;
  typedef struct packed {meta h;logic [25:0] q;logic sticky;} raw;
+ // Hierarchical priority encoding bounds the depth for tiny operands.
+ function automatic [2:0] lzc8(input logic [7:0] a);
+  casez(a)
+   8'b1???????:lzc8=0;
+   8'b01??????:lzc8=1;
+   8'b001?????:lzc8=2;
+   8'b0001????:lzc8=3;
+   8'b00001???:lzc8=4;
+   8'b000001??:lzc8=5;
+   8'b0000001?:lzc8=6;
+   default:lzc8=7;
+  endcase
+ endfunction
+ function automatic [4:0] lzc32(input logic [31:0] a);
+  if(|a[31:24]) lzc32={2'd0,lzc8(a[31:24])};
+  else if(|a[23:16]) lzc32={2'd1,lzc8(a[23:16])};
+  else if(|a[15:8]) lzc32={2'd2,lzc8(a[15:8])};
+  else lzc32={2'd3,lzc8(a[7:0])};
+ endfunction
  function automatic fp unpack(input logic [31:0] a);
-  fp x;int l;
+  fp x;logic [4:0] l;
   begin
    x.s=a[31];x.z=a[30:0]==0;x.inf=a[30:0]==31'h7f800000;
    x.nan=a[30:0]>31'h7f800000;x.sn=x.nan&&!a[22];
-   x.m={|a[30:23],a[22:0]};l=0;
-   for(int i=0;i<24;i++)if(x.m[i])l=23-i;
-   x.m=x.m<<l;x.e=exp_t'(a[30:23]==0?-126-l:int'(a[30:23])-127);
+   x.m={|a[30:23],a[22:0]};l=lzc32({x.m,8'b0});
+   x.m=x.m<<l;x.e=exp_t'(a[30:23]==0?-126-int'(l):int'(a[30:23])-127);
    unpack=x;
   end
  endfunction
@@ -27,22 +45,23 @@ module probe #(parameter integer V=0)(
  endfunction
  function automatic [36:0] pack32(input raw u);
   logic [25:0] q;
-  logic tail,signbit,tiny,nx,away;
-  logic [24:0] rounded;
-  int e,k;
+  logic tail,signbit,tiny,nx,away,up;
+  logic [4:0] k;
+  logic [30:0] magnitude;
+  exp_t e;
   begin
-   signbit=u.h.s;e=int'($signed(u.h.e));
-   k=e< -126?-126-e:0;
-   tiny=k>1||(k==1&&!( (&u.q[25:2]) &&inc(signbit,u.h.rm,1,u.q[1],u.q[0]|u.sticky)));
-   tail=u.sticky|(k>=26?(|u.q):(|(u.q<<(26-k))));
+   signbit=u.h.s;e=$signed(u.h.e);
+   k=e< -151?5'd26:e< -126?5'd2-e[4:0]:0;
+   tiny=e< -127||(e== -127&&!((&u.q[25:2])&&inc(signbit,u.h.rm,1,u.q[1],u.q[0]|u.sticky)));
+   tail=u.sticky||(|(u.q&~({26{1'b1}}<<k)));
    q=u.q>>k;
    nx=(|q[1:0])|tail;
-   rounded={1'b0,q[25:2]}+25'(inc(signbit,u.h.rm,q[2],q[1],q[0]|tail));
-   e=e+k+127+int'(rounded[24]);
+   up=inc(signbit,u.h.rm,q[2],q[1],q[0]|tail);
+   magnitude={(e< -126?8'b0:e[7:0]+8'd127),q[24:2]}+31'(up);
    away=u.h.rm==0||u.h.rm==4||(u.h.rm==2&&signbit)||(u.h.rm==3&&!signbit);
    if(u.h.bypass)pack32=u.h.bits;
-   else if(e>254)pack32={5'd5,signbit,away?31'h7f800000:31'h7f7fffff};
-   else pack32={3'b0,nx&&tiny,nx,signbit,(|rounded[24:23])?e[7:0]:8'b0,rounded[22:0]};
+   else if(e>127||(e==127&&(&u.q[25:2])&&up))pack32={5'd5,signbit,away?31'h7f800000:31'h7f7fffff};
+   else pack32={3'b0,nx&&tiny,nx,signbit,magnitude};
   end
  endfunction
  wire [31:0] a=d[31:0],b=d[63:32],c=d[95:64];
@@ -74,30 +93,63 @@ module probe #(parameter integer V=0)(
   else if((x.z||z.z)&&w.z)h.bits={5'b0,ps==cs?ps:rm==2,31'b0};
   else h.bypass=0;
  end
- // Conversion and comparison lane. RISC-V integer saturation on invalid.
- function automatic [36:0] convert(input logic [31:0] u,t,input fp f,input logic [4:0] code,input logic [2:0] mode);
-  raw r;logic [31:0] m;logic [32:0] mag;logic [63:0] tmp;
-  logic sg,un,discard,invalid,eq,lt,nan;
-  int k,ex;
+ // Integer conversions have their own three-stage lane. Round a magnitude
+ // before restoring its sign. A negative value rounding to zero is valid for U32.
+ typedef struct packed {
+  logic [31:0] mag;logic [23:0] mant;logic [7:0] biased;
+  logic signbit,uns,nonzero,nan,neg;
+  logic [2:0] mode;logic [4:0] code;logic [36:0] other;
+ } cv1;
+ typedef struct packed {
+  logic [31:0] mag;logic guardbit,tail,too_big,nan,neg,uns;
+  logic [2:0] mode;logic [4:0] code;logic [36:0] other;
+  logic [31:0] norm;logic [4:0] lz;logic signbit;
+ } cv2;
+ cv1 first;
+ cv2 second;
+ logic cv_a,cv_b;
+ wire uns=op==10||op==12;
+ wire negint=a[31]&&!uns;
+ wire eq=a==b||(x.z&&b[30:0]==0);
+ wire lt=!eq&&(a[31]!=b[31]?a[31]:a[31]?a>b:a<b);
+ wire unordered=x.nan||b[30:0]>31'h7f800000;
+ wire invalid_cmp=unordered&&(op!=13||x.sn||(b[30:0]>31'h7f800000&&!b[22]));
+ wire [5:0] distance=6'd30-first.biased[5:0];
+ wire [55:0] shifted={first.mant,32'b0}>>distance;
+ wire [4:0] clz=lzc32(first.mag);
+ always_ff @(posedge clk) if(!ov||ordy)begin
+  first.code<=op;first.mode<=rm;first.signbit<=negint;
+  first.mag<=negint?-a:a;
+  first.uns<=uns;first.nonzero<=!x.z;first.biased<=a[30:23];
+  first.nan<=x.nan;first.neg<=a[31];first.mant<={|a[30:23],a[22:0]};
+  first.other<=op==16?{5'b0,a+b}:{invalid_cmp,35'b0,!unordered&&(op==13?eq:op==14?lt:lt||eq)};
+  second.code<=first.code;second.other<=first.other;second.mode<=first.mode;
+  second.mag<=first.biased<126?0:shifted[55:24];
+  second.guardbit<=first.biased>=126&&shifted[23];
+  second.tail<=first.biased<126?first.nonzero:|shifted[22:0];
+  second.too_big<=first.biased>158;second.nan<=first.nan;
+  second.neg<=first.neg;second.uns<=first.uns;
+  second.lz<=clz;second.norm<=first.mag<<clz;second.signbit<=first.signbit;
+ end
+ function automatic [36:0] convert(input cv2 s);
+  logic incr,roundint,invalid,down;
+  logic [32:0] magnitude;
+  logic [31:0] sat,restored;
+  logic [7:0] expfield;
   begin
-   r='0;un=code==10||code==12;sg=u[31]&&!un;m=sg?-u:u;
-   k=0;for(int i=0;i<32;i++)if(m[i])k=i;
-   tmp={32'b0,m}<<(63-k);
-   r.h.s=sg;r.h.rm=mode;r.h.e=exp_t'(k);r.q=tmp[63:38];r.sticky=|tmp[37:0];
-   ex=int'($signed(f.e));
-   tmp={f.m,40'b0}>>(31-ex);
-   discard=|tmp[31:0]||ex< -1&&!f.z;
-   mag={1'b0,tmp[63:32]}+33'(inc(f.s,mode,tmp[32],tmp[31],(|tmp[30:0])||ex< -1&&!f.z));
-   invalid=f.inf||f.nan||ex>31||mag[32]||(un?(f.s&&mag!=0):mag>(f.s?33'h080000000:33'h07fffffff));
-   nan=f.nan||t[30:0]>31'h7f800000;
-   eq=u==t||f.z&&t[30:0]==0;
-   lt=!eq&&(u[31]!=t[31]?u[31]:u[31]?u>t:u<t);
-   case(code)
-    9,10:convert=pack32(r);
-    11,12:if(invalid)convert={5'd16,un?(f.s&&!f.nan?32'b0:32'hffffffff):(f.s&&!f.nan?32'h80000000:32'h7fffffff)};
-          else convert={4'b0,discard,f.s?-mag[31:0]:mag[31:0]};
-    13,14,15:convert={nan&&(code!=13||f.sn||(t[30:0]>31'h7f800000&&!t[22])),35'b0,!nan&&(code==13?eq:code==14?lt:lt||eq)};
-    default:convert={5'b0,u+t};
+   incr=inc(s.signbit,s.mode,s.norm[8],s.norm[7],|s.norm[6:0]);
+   expfield=(s.norm==0)?0:8'd158-{3'b0,s.lz};
+   roundint=inc(s.neg,s.mode,s.mag[0],s.guardbit,s.tail);
+   magnitude={1'b0,s.mag}+33'(roundint);
+   restored=s.neg?((~s.mag)+32'(!roundint)):magnitude[31:0];
+   invalid=s.too_big||magnitude[32]||(s.uns?(s.neg&&magnitude!=0):
+           magnitude>(s.neg?33'h080000000:33'h07fffffff));
+   down=s.neg&&!s.nan;
+   sat=s.uns?{32{!down}}:{down,{31{!down}}};
+   case(s.code)
+    9,10:convert={4'b0,|s.norm[7:0],s.signbit,{expfield,s.norm[30:8]}+31'(incr)};
+    11,12:convert=invalid?{5'd16,sat}:{4'b0,s.guardbit||s.tail,restored};
+    default:convert=s.other;
    endcase
   end
  endfunction
@@ -113,16 +165,22 @@ module probe #(parameter integer V=0)(
  logic [36:0] fused,converted;
  logic [5:0] valid;
  logic vc;
- wire [47:0] norm=product[47]?product:product<<1;
- wire signed [10:0] ep=pe+exp_t'(product[47]);
- wire swap=(product==0)||(term!=0&&(we>ep||we==ep&&term>norm));
- wire [10:0] diff=product==0||term==0?0:swap?we-ep:ep-we;
- wire [75:0] smaller={1'b0,swap?norm:term,27'b0};
+ // Exponent of the unshifted full product assumes its top bit has
+ // weight 2**(ex+ez+1). Keeping this convention removes the product
+ // magnitude comparison from the exponent-distance path.
+ wire signed [10:0] delta=$signed(ax.e)+$signed(az.e)+11'sd1-$signed(aw.e);
+ logic swap;
+ logic [6:0] distance_q;
+ wire [75:0] smaller={1'b0,swap?product:term,27'b0};
+ wire [75:0] aligned=smaller>>distance_q;
+ wire [75:0] discard_mask=~({76{1'b1}}<<distance_q);
  function automatic raw normalize(input meta hd0,input logic [75:0] s,input logic st);
-  int lead;logic [75:0] moved;raw u;
+  logic [6:0] lead;logic [75:0] moved;raw u;
   begin
-   lead=0;for(int i=0;i<76;i++)if(s[i])lead=i;
-   moved=s<<(75-lead);u.h=hd0;u.h.e=$signed(hd0.e)+exp_t'(lead-74);
+   if(|s[75:44])lead={2'd0,lzc32(s[75:44])};
+   else if(|s[43:12])lead={2'd1,lzc32(s[43:12])};
+   else lead={2'd2,lzc32({s[11:0],20'b0})};
+   moved=s<<lead;u.h=hd0;u.h.e=$signed(hd0.e)+11'sd1-exp_t'(lead);
    u.q=moved[75:50];u.sticky=st|(|moved[49:0]);
    if(!hd0.bypass&&s==0)begin u.h.bypass=1;u.h.bits={5'b0,hd0.rm==2,31'b0};end
    normalize=u;
@@ -160,40 +218,47 @@ module probe #(parameter integer V=0)(
    next.q=state.q<<3;next.r=root?t3[27:0]:state.r<<3;next.rad=state.rad<<6;stride=3;
   end else if(V==5&&left>=2)begin next=two;stride=2;end
  end
- wire [24:0] scaled={1'b0,x.m}<<(x.m<z.m);
- wire [24:0] rad0={1'b0,x.m}<<x.e[0];
+ logic setup,prep_root;
+ wire [24:0] scaled={1'b0,ax.m}<<(ax.m<az.m);
+ wire [24:0] rad0={1'b0,ax.m}<<ax.e[0];
  raw iterend;
  always_comb begin
   iterend.h=hi;iterend.q=state.q;iterend.sticky=state.r!=0;
  end
  assign ov=!kill&&(valid[5]||vc||done);
- assign ir=!kill&&!rst&&!busy&&(!ov||ordy)&&(!(iter||cvt)||valid==0);
+ assign ir=!kill&&!rst&&!busy&&!setup&&!cv_a&&!cv_b&&(!ov||ordy)&&(!(iter||cvt)||valid==0);
  wire fire=iv&&ir;
  assign y={27'b0,done?divresult:vc?converted:fused};
  assign diag={state.q[17:0],skipped,done&&skipped!=0,done,vc,y[36:32]};
  always_ff @(posedge clk) begin
-  if(rst||kill)begin busy<=0;valid<=0;done<=0;vc<=0;left<=0;skipped<=0;end
+  if(rst||kill)begin busy<=0;setup<=0;cv_a<=0;cv_b<=0;valid<=0;done<=0;vc<=0;left<=0;skipped<=0;end
   else begin
    if(!ov||ordy)begin
-    vc<=fire&&cvt;done<=0;
-    converted<=convert(a,b,x,op,rm);
+    cv_a<=fire&&cvt;cv_b<=cv_a;vc<=cv_b;done<=0;
+    converted<=convert(second);
     valid<={valid[4:0],fire&&!iter&&!cvt};
     ax<=x;az<=z;aw<=w;ha<=h;ac<=cs;
     product<=ax.m*az.m;term<={aw.m,24'b0};
-    pe<=$signed(ax.e)+$signed(az.e);we<=aw.e;bc<=ac;hb<=ha;
-    bigv<={1'b0,swap?term:norm,27'b0};
-    smallv<=smaller>>diff;
-    frac<=diff>=76?(|smaller):(|(smaller<<(76-diff)));
-    sub<=hb.s!=bc;hc<=hb;hc.s<=swap?bc:hb.s;hc.e<=swap?we:ep;
-    hd<=hc;sum<=sub?bigv-smallv-76'(frac):bigv+smallv;tail<=frac;
+    pe<=$signed(ax.e)+$signed(az.e)+11'sd1;we<=aw.e;bc<=ac;hb<=ha;
+    swap<=ax.z||az.z||(!aw.z&&delta<0);
+    distance_q<=ax.z||az.z||aw.z?0:delta>76||delta< -76?7'd76:
+                 delta<0?-delta[6:0]:delta[6:0];
+    bigv<={1'b0,swap?term:product,27'b0};
+    smallv<=aligned;frac<=|(smaller&discard_mask);
+    sub<=hb.s!=bc;hc<=hb;hc.s<=swap?bc:hb.s;hc.e<=swap?we:pe;
+    hd<=hc;hd.s<=hc.s^(sub&&smallv>bigv);
+    sum<=!sub?bigv+smallv:smallv>bigv?smallv-bigv:bigv-smallv-76'(frac);
+    tail<=frac;
     fin<=normalize(hd,sum,tail);
     fused<=pack32(fin);
    end
-   if(fire&&iter)begin
-    busy<=1;root<=sqrtop;hi<=h;den<=z.m;skipped<=0;
-    hi.e<=sqrtop?($signed(x.e)>>>1):$signed(x.e)-$signed(z.e)-exp_t'(x.m<z.m);
-    state.q<=sqrtop?0:1;state.r<=sqrtop?0:{3'b0,scaled}-{4'b0,z.m};
-    state.rad<={rad0,27'b0};left<=h.bypass?0:sqrtop?26:25;
+   setup<=fire&&iter;
+   if(fire&&iter)prep_root<=sqrtop;
+   if(setup)begin
+    busy<=1;root<=prep_root;hi<=ha;den<=az.m;skipped<=0;
+    hi.e<=prep_root?($signed(ax.e)>>>1):$signed(ax.e)-$signed(az.e)-exp_t'(ax.m<az.m);
+    state.q<=prep_root?0:1;state.r<=prep_root?0:{3'b0,scaled}-{4'b0,az.m};
+    state.rad<={rad0,27'b0};left<=ha.bypass?0:prep_root?26:25;
    end else if(busy)begin
     if(left==0)begin divresult<=pack32(iterend);busy<=0;done<=1;end
     else begin left<=left-stride;state<=next;if(stride==3)skipped<=skipped+1;end

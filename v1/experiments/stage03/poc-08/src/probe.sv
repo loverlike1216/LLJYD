@@ -19,6 +19,12 @@ module bridge_fifo #(parameter W=8)(
   if(rrst)begin rp<=0;rgray<=0;w1<=0;w2<=0;end
   else begin rp<=rn;rgray<=rn^(rn>>1);w1<=wgray;w2<=w1;end
  end
+`ifdef VERILATOR
+ assert property (@(posedge wc) disable iff(wrst) !$past(wrst) |-> $onehot0(wgray^$past(wgray)));
+ assert property (@(posedge rc) disable iff(rrst) !$past(rrst) |-> $onehot0(rgray^$past(rgray)));
+ assert property (@(posedge wc) disable iff(wrst) push |-> !full);
+ assert property (@(posedge rc) disable iff(rrst) pop |-> !empty);
+`endif
 endmodule
 module probe #(parameter integer V=0)(
  input logic clk,pclk,rst,kill,iv,ordy,input logic [191:0] d,

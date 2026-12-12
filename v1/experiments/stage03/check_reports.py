@@ -1,7 +1,7 @@
 """Read-only public report consistency check. No local EDA installation required."""
 import csv,math,hashlib,re,sys
 from pathlib import Path
-v=Path(__file__).resolve().parents[2];r=v/'reports/stage03'
+v=Path(__file__).resolve().parents[2];r=v/'reports/stage03/revision'
 def read(p):
  with p.open(encoding='utf8',newline='') as f:return list(csv.DictReader(f))
 t=0;negative=0;positive=0;traces=0
@@ -46,9 +46,15 @@ for p in r.rglob('*.md'):
  for ref in re.findall(r'\]\(([^)]+)\)',p.read_text(encoding='utf8')):
   if '://' not in ref:assert (p.parent/ref.split('#')[0]).exists(),(p,ref)
 print('REPORTS_CONSISTENT',t,'responses',negative,'negative tests',positive,'XSIM samplesets',len(rows),'physical variants')
+extra=read(r/'SUPPLEMENT_SIM.csv')
+assert len(extra)==50 and len(read(r/'CUT_PHYSICAL.csv'))==10
+assert len(read(r/'CHANGE.csv'))==32
+assert all(x['n']=='16640' for x in extra if x['unit']!='cut')
+assert sum(int(x['n']) for x in extra if x['unit']!='cut')==299520
+assert sum(x['seed']=='TestFloat' for x in extra)==2
 if '--local' in sys.argv:
  # A host with raw logs can additionally check every published SHA against its file.
- art=v/'artifacts/stage03'
+ art=v/'artifacts/stage03/r1'
  def raw(p,h):
   a=hashlib.sha256()
   with p.open('rb') as f:
@@ -61,6 +67,6 @@ if '--local' in sys.argv:
    raw(art/d.name/x['run']/('v'+x['V'])/x['log'],x['sha256']);count+=1
   for x in read(d/'implementation_hashes.csv'):
    raw(art/d.name/x['file'],x['sha256']);count+=1
- for x in read(r/'EXTRA_HASHES.csv'):
+ for x in read(r/'EXTRA_HASHES.csv')+read(r/'REVISION_HASHES.csv'):
   raw(art/x['file'],x['sha256']);count+=1
  print('LOCAL_HASHES_MATCH',count)

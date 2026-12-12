@@ -7,20 +7,22 @@ module probe #(parameter integer V=0)(
  logic [32:0] mid;
  logic [63:0] direct,pipe_direct;
  logic [2:0] mv;
- logic fast,high,h2,db,rv,negq,negr,remop;
+ logic high,h2,db,rv,negq,negr,remop;
  logic [5:0] left;
  logic [31:0] den,quo,res,answer;
  wire signop=!op[0];
  wire [31:0] aa=(signop&&a[31]) ? -a:a,bb=(signop&&b[31]) ? -b:b;
- wire quick=(V>=2)&&(bb==0||aa<bb||((bb&(bb-1))==0));
+ // Compute early-out on the registered magnitudes in parallel with step 1.
+ // Delay sign restoration to the last cycle, common to both exits.
+ wire power2=(den&(den-1'b1))==0;
+ wire quick=(V>=2)&&left==32&&(power2||quo<den);
  logic [4:0] shift;
  always_comb begin
   shift=0;
-  for (int i=0;i<32;i++) if(bb[i]) shift=i[4:0];
-  if(bb==0) fastval=op[1]?a:32'hffffffff;
-  else if(aa<bb) fastval=op[1]?a:0;
-  else if(op[1]) fastval=(signop&&a[31])?-(aa&(bb-1)):(aa&(bb-1));
-  else fastval=(signop&&(a[31]^b[31]))?-(aa>>shift):(aa>>shift);
+  for(int i=0;i<32;i++) shift |= den[i]?i[4:0]:5'b0;
+  if(den==0) fastval=remop?quo:32'hffffffff;
+  else if(quo<den) fastval=remop?quo:0;
+  else fastval=remop?(quo&(den-1'b1)):(quo>>shift);
  end
  function automatic [63:0] step(input logic [31:0] r,q,z);
   logic [32:0] t;
@@ -53,17 +55,18 @@ module probe #(parameter integer V=0)(
     prod<=h2?mul[63:32]:mul[31:0];
    end
    if(iv&&ir&&op[2]) begin
-    fast<=quick; db<=1; left<=quick?0:32; answer<=fastval;
+    db<=1; left<=32;
     quo<=aa; den<=bb; res<=0; remop<=op[1];
     negq<=signop&&(a[31]^b[31])&&(b!=0); negr<=signop&&a[31];
    end else if(db) begin
-    if(left!=0) begin
+    if(quick)begin
+     res<=fastval;quo<=fastval;left<=0;
+    end else if(left!=0) begin
      {res,quo}<=(V==3)?s2:s1;
      left<=left-((V==3)?2:1);
     end else begin
      db<=0; rv<=1;
-     if(!fast)
-       answer<=remop?(negr?-res:res):(negq?-quo:quo);
+     answer<=remop?(negr?-res:res):(negq?-quo:quo);
     end
    end
   end

@@ -4,9 +4,13 @@ from pathlib import Path
 base=Path(__file__).resolve().parent;v=base.parents[1];local=v/'env/.local'
 ms=local/'msys64';viv=Path(os.environ['LLJYD_VIVADO_BIN'])
 kind=sys.argv[1]
-assert kind in ['05/wb','04/guard']
+links={'04/late':[(2,'m8'),(4,'commit_q')],'08/memory':[(5,'cache'),(6,'translate'),(8,'bridge')]}
+assert kind in ['05/wb','04/guard',*links]
+name=kind.split('/')[1]
+variant=int(sys.argv[2]) if len(sys.argv)>2 else 0
+assert variant==0 or (kind=='04/late' and variant==1)
 src=base/('poc-'+kind)
-root=v/'artifacts/stage03'/('poc-'+kind.split('/')[0])/(kind.split('/')[1]+'-'+datetime.datetime.now().strftime('%H%M%S-%f'))
+root=v/'artifacts/stage03/r1'/('poc-'+kind.split('/')[0])/(kind.split('/')[1]+'-'+datetime.datetime.now().strftime('%H%M%S-%f'))
 root.mkdir();os.chdir(root);print(root,flush=True)
 os.environ.update(TEMP=str(root),TMP=str(root),MSYSTEM='UCRT64',CHERE_INVOKING='1')
 calls=[]
@@ -22,8 +26,18 @@ def unix(p):
  s=p.as_posix()
  return shlex.quote('/'+s[0].lower()+s[2:])
 design=src/'src/probe.sv'
+if kind in links:
+ # Namespace the existing probes without editing their interfaces or data paths.
+ design=root/'link.sv'
+ units=[]
+ for n,unit in links[kind]:
+  t=(base/f'poc-{n:02}/src/probe.sv').read_text()
+  assert t.count('module probe #')==1
+  units.append(t.replace('module probe #','module '+unit+' #'))
+ design.write_text('\n'.join(units+[(base/'links'/(name+'.sv')).read_text()]))
+ Path('link.json').write_text(json.dumps(dict(name=name,V=variant,sha=hashlib.sha256(design.read_bytes()).hexdigest())))
 sv=unix(design)+' '+unix(base/'bench.sv')
-flags=f'--assert --top-module bench -GV=0 --timescale 1ns/1ps -Wno-fatal {sv}'
+flags=f'--assert --top-module bench -GV={variant} --timescale 1ns/1ps -Wno-fatal {sv}'
 call('lint',[ms/'usr/bin/bash.exe','-lc','verilator --lint-only '+flags])
 call('build',[ms/'usr/bin/bash.exe','-lc',f'verilator --cc --exe --build -j 3 --trace-vcd {flags} -CFLAGS "-std=c++17 -DVL_TIME_CONTEXT" -MAKEFLAGS PYTHON3={shlex.quote(Path(sys.executable).as_posix())} {unix(base/"driver.cpp")}'])
 exe=root/'obj_dir/Vbench.exe'
@@ -39,14 +53,17 @@ for i in range(3):
     if g==0 and j<256:xs.write(b[:24][::-1].hex()+' '+b[24:][::-1].hex()+'\n')
     j+=1
    assert j==n
-  runpy.run_path(str(src/'tb/ref.py'),init_globals=dict(seed=seed,group=group))
+  runpy.run_path(str(base/'links/ref.py' if kind in links else src/'tb/ref.py'),init_globals=dict(seed=seed,group=group,name=name))
  call('negative',[exe,1,0,seed,1,1],'MISMATCH',3)
  for stress in (0,1):call(f'run{stress}',[exe,0,stress,seed,1,1],'RTL_MATCH')
  if i==0:
-  Path('xtb.sv').write_text((base/'xsim.sv').read_text().replace(chr(96)+'VARIANT','0'))
+  Path('xtb.sv').write_text((base/'xsim.sv').read_text().replace(chr(96)+'VARIANT',str(variant)))
   call('xvlog',[viv/'xvlog.bat','-sv',design,'xtb.sv'])
   call('xelab',[viv/'xelab.bat','xtb','-s','snapshot'])
   call('xsim',[viv/'xsim.bat','snapshot','-runall'],'XSIM_MATCH')
+if kind in links:
+ print('LINK_SIM_COMPLETE',name,variant)
+ sys.exit(0)
 os.chdir(root)
 os.environ['PATH']=os.environ['PATH'].split(';',1)[1]
 call('console',[viv/'vivado.bat','-mode','batch','-source',base/'route.tcl','-tclargs',base.as_posix(),kind,'xc7z020clg400-2','5','0'],'BATCH_DONE')

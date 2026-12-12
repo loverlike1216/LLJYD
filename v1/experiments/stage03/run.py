@@ -9,7 +9,7 @@ viv=Path(os.environ['LLJYD_VIVADO_BIN'])
 n,seed,part,period,mode,count,*variants=sys.argv[1:]
 assert n in [f'{i:02}' for i in range(1,9)]
 poc=base/f'poc-{n}'
-art=v/'artifacts/stage03'
+art=v/'artifacts/stage03/r1'
 key=datetime.datetime.now().strftime('%m%d-%H%M%S-%f')
 root=art/poc.name/key
 if not root.resolve().is_relative_to(v):raise RuntimeError(root)

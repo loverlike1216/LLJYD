@@ -2,7 +2,7 @@
 import os,sys,subprocess,hashlib,time,shutil
 from pathlib import Path
 b=Path(__file__).resolve().parent
-a=b.parents[1]/'artifacts/stage03/poc-03'
+a=b.parents[1]/'artifacts/stage03/r1/poc-03'
 d=a/'slices'
 d.mkdir()
 os.chdir(d)
@@ -23,7 +23,8 @@ s=s[:start]+""" // Observe only the selected cone. V13 has its own capture flop.
   unary='0;unary.h.s=x.s;unary.h.rm=rm;unary.h.e=x.e;
   unary.q={x.m,d[33:32]};unary.sticky=d[34];
  end
- always_ff @(posedge clk) unpack_round<=pack32(unary);
+ raw unary_q;
+ always_ff @(posedge clk)begin unary_q<=unary;unpack_round<=pack32(unary_q);end
  assign y={27'b0,V==10?fused:V==11?divresult:V==12?converted:unpack_round};
  assign diag=0;
 """+s[end:]

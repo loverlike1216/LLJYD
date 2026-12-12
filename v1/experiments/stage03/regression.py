@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, os, subprocess, sys
 base=Path(__file__).resolve().parent
-out=base.parents[1]/'artifacts/stage03'
+out=base.parents[1]/'artifacts/stage03/r1'
 for index in map(int,sys.argv[1:]):
  n=f'{index:02}'
  variants=[str(i) for i in range([0,4,4,1,6,4,2,6,1][index])]

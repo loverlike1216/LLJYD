@@ -1,7 +1,7 @@
 """Pair runs at identical cycles and at strictly met routed STA grid points."""
 import csv,re,hashlib,statistics,json,math,sys
 from pathlib import Path
-v=Path(__file__).resolve().parents[2];art=v/'artifacts/stage03';reports=v/'reports/stage03'
+v=Path(__file__).resolve().parents[2];art=v/'artifacts/stage03/r1';reports=v/'reports/stage03/revision'
 def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 def dump(p,data):
  with p.open('w',newline='') as f:

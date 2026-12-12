@@ -3,14 +3,15 @@ module probe #(parameter integer V=0)(
  output logic ir,ov,output logic [63:0] y,output logic [31:0] diag);
  // Single address space, full SFENCE. PTE inputs are the two external read responses.
  localparam K=V==1?3:2,N=1<<K;
- localparam IDLE=0,DIR=1,LEAF=2,CHECK=3,LOCK=4,UPDATE=5,FINISH=6,AMO=7,OUT=8;
+ localparam IDLE=0,DIR=1,LEAF=2,CHECK=3,LOCK=4,UPDATE=5,FINISH=6,AMO=7,OUT=8,MATCH=9,READ_TAG=10;
  logic [3:0] phase;
  logic [31:0] va,l1,l0,ctl,pte,arg,mem,observed;
  logic [19:0] vpn[0:N-1];
  logic [31:0] entries[0:N-1];
  logic [N-1:0] live,huge;
  logic [K-1:0] victim,hitid,slot;
- logic hit,largepage,cached,locked,need_d,need_a,reserved,interference;
+ logic [N-1:0] hits;
+ logic largepage,cached,locked,need_d,need_a,reserved,interference;
  logic [1:0] prev,priv;
  logic ie,pie;
  logic [31:0] reservation;
@@ -31,9 +32,8 @@ module probe #(parameter integer V=0)(
       op==8?($signed(mem)>$signed(arg)?mem:arg):op==9?(mem<arg?mem:arg):
       op==10?(mem>arg?mem:arg):arg;
  always_comb begin
-  hit=0;hitid=0;
-  for(int i=0;i<N;i++)
-   if(live[i]&&vpn[i][19:10]==d[31:22]&&(huge[i]||vpn[i]==d[31:12]))begin hit=1;hitid=K'(i);end
+  hitid=0;
+  for(int i=0;i<N;i++) if(hits[i]) hitid=K'(i);
  end
  assign ir=phase==IDLE&&!kill&&!rst;
  assign ov=phase==OUT&&!kill;
@@ -46,14 +46,21 @@ module probe #(parameter integer V=0)(
     va<=d[31:0];l1<=d[63:32];l0<=d[95:64];ctl<=d[127:96];arg<=d[159:128];
     interference<=d[105];cached<=0;largepage<=0;need_d<=0;need_a<=0;fault<=0;pa<=0;
     if(d[103])live<=0;
+    for(int i=0;i<N;i++)
+     hits[i]<=!d[103]&&live[i]&&vpn[i][19:10]==d[31:22]&&(huge[i]||vpn[i][9:0]==d[21:12]);
     if(d[107])reserved<=0;
     if(d[111:108]!=0)begin phase<=LOCK;end
     else if(d[97:96]==3)begin
      if(d[102]&&d[31])fault<=2;else pa<={2'b0,d[31:0]};
      phase<=FINISH;
-    end else if(hit&&!d[103])begin
-     cached<=1;pte<=entries[hitid];largepage<=huge[hitid];slot<=hitid;phase<=CHECK;
-    end else phase<=DIR;
+    end else phase<=MATCH;
+   end
+   MATCH:begin
+    slot<=hitid;
+    phase<=(|hits)?READ_TAG:DIR;
+   end
+   READ_TAG:begin
+    cached<=1;pte<=entries[slot];largepage<=huge[slot];phase<=CHECK;
    end
    DIR:begin
     if(ctl[10])begin fault<=2;phase<=FINISH;end
@@ -73,7 +80,7 @@ module probe #(parameter integer V=0)(
     else begin locked<=1;observed<=largepage?l1:l0;phase<=op!=0?AMO:UPDATE;end
    UPDATE:begin
     locked<=0;
-    if(observed!=pte)begin live<=0;cached<=0;phase<=DIR;end
+    if(observed!=pte)begin live<=0;cached<=0;largepage<=0;phase<=DIR;end
     else begin
      pte<=pte|32'h40|(store?32'h80:0);need_a<=!pte[6];need_d<=store&&!pte[7];
      pa<=address;phase<=FINISH;

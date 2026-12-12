@@ -32,6 +32,7 @@ foreach strategy {Default Explore} {
  file mkdir $strategy
  cd $strategy
  place_design -directive $strategy
+ if {$strategy=="Explore"} {phys_opt_design -directive Explore}
  route_design -directive $strategy
  write_checkpoint -force routed.dcp
  report_utilization -file util.rpt
@@ -40,7 +41,7 @@ foreach strategy {Default Explore} {
  report_route_status -file route.rpt
  report_clock_interaction -file clocks.rpt
  report_drc -file drc.rpt
- foreach ns {4.7619 4.4444 4.1666 4.0000 6.6666 10.0000 15.0000 20.0000 40.0000} {
+ foreach ns {4.7619 4.4444 4.1666 4.0000 5.125 5.25 5.5 5.625 5.75 5.875 6.0 6.25 6.6666 10.0000 15.0000 20.0000 40.0000} {
   foreach v $variants {create_clock -name c$v -period $ns [get_ports clk$v]}
   report_timing_summary -max_paths 1 -file sweep-$ns.rpt
  }

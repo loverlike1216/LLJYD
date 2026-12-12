@@ -33,3 +33,7 @@
 ### Stage 03 复核与停止
 
 2026-12-12，基于用户的继续指令完成原型实验，证据提交 33c4fc9，恢复入口为[交接](v1/reports/stage03/STAGE03_HANDOFF.md)、[检查点](shared/CONTEXT_CHECKPOINT.md)、[P-012](AI-problem/problem/P-20261212-012__stage03-gate.md)。四槽 B 有局部相对收益，核心时序失败，A′ 也未通过首关。保留所有回退条件。缓存数组推断和 CDC 命令隔离的修复不代表正式系统合格。REVISE，停止。后续开发、合并和 Stage 04 均需新授权。交互记录仍为 PARTIAL。
+
+## Stage 03 专项修订授权 · 2026-12-12
+
+[用户原文及 P-012 裁决](AI-problem/decision/P-20261212-012__stage03-gate.md)解除上轮停止约束，仅允许在 v1 原分支 a00cf59 基线上进行专项修订。优先 FPU、近旁路与 M8，保留四槽 B、A′、全部回退及原判据。修订记录与首轮隔离。完成后停止，Stage 04 仍未授权。

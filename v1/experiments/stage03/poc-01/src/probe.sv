@@ -17,31 +17,34 @@ module probe #(parameter integer V=1)(
  packet f,dec,r,x;
  logic [31:0] pred,ra,rb,val,npc,qval,qpc;
  logic [4:0] qr,cr;
- logic miss,qmiss,qbranch;
+ logic qbranch;
+ logic [31:0] qpred;
+ wire qmiss=qbranch&&qpred!=qpc;
+ logic [31:0] seqpc,relative;
+ logic [31:0] rhs;
+ logic [6:0] select_op;
  wire [31:0] pc=d[63:32];
  wire [B-1:0] idx=pc[B:1];
  wire [K-1:0] hi=pc[K:1];
  wire [4:0] rs=r.ctl[17:13],rt=r.ctl[22:18],xd=x.ctl[12:8];
  wire [7:0] op=x.ctl[7:0];
- wire [31:0] right=x.ctl[23]?x.imm:rb;
+ wire [31:0] right=rhs;
  wire branch=op==4||op==5;
  wire taken=op==4?(ra==rb):op==5;
- wire [31:0] dest=op==5?((ra+x.imm)&32'hfffffffe):(x.pc+x.imm);
- wire [31:0] seqpc=x.pc+(x.ctl[24]?2:4);
+ wire [31:0] dest=op==5?((ra+x.imm)&32'hfffffffe):relative;
+
  wire [B-1:0] wi=x.pc[B:1];
  wire [K-1:0] wh=x.pc[K:1];
  always_comb begin
-  case(op)
-   0:val=ra+right;
-   1:val=ra-right;
-   2:val=ra<<right[4:0];
-   3:val={31'b0,$signed(ra)<$signed(right)};
-   4:val={31'b0,taken};
-   5:val=seqpc;
-   default:val=ra^right;
-  endcase
+  val = ({32{select_op[0]}} & (ra+right))
+      | ({32{select_op[1]}} & (ra-right))
+      | ({32{select_op[2]}} & (ra<<right[4:0]))
+      | ({32{select_op[3]}} & {31'b0,$signed(ra)<$signed(right)})
+      | ({32{select_op[4]}} & {31'b0,taken})
+      | ({32{select_op[5]}} & seqpc)
+      | ({32{select_op[6]}} & (ra^right));
   npc=taken?dest:seqpc;
-  miss=branch&&(x.pred!=npc);
+
  end
  function automatic [31:0] read_reg(input logic [4:0] addr);
   if(addr==0)read_reg=0;
@@ -52,27 +55,35 @@ module probe #(parameter integer V=1)(
  endfunction
  wire raw=V==0 && v[3]&&v[4]&&xd!=0&&(rs==xd||rt==xd);
  wire step=!v[6]||ordy;
- wire stop=raw||recovery!=0||(v[4]&&miss);
+ // Qualify recovery at Q. Hold the useful-path X packet until redirect drains.
+ wire redirect=v[5]&&qmiss;
+ wire replay=redirect||recovery!=0;
+ wire stop=raw||replay;
  assign ov=v[6]&&!kill;
  assign ir=step&&!stop&&!kill&&!rst;
  always_ff @(posedge clk) begin
   if(rst||kill) begin v<=0;recovery<=0;valid<='0;written<=0;end
   else if(step) begin
    if(v[6]&&cr!=0)begin rf[cr]<=y[31:0];written[cr]<=1;end
-   v[6]<=v[5]; v[5]<=v[4];
+   v[6]<=v[5]; v[5]<=v[4]&&!replay;
    cr<=qr; y<={qpc,qval};diag<={30'b0,qbranch,qmiss};
-   qr<=xd;qval<=val;qpc<=npc;qmiss<=miss;qbranch<=branch;
-   if(v[4]&&branch)begin
+   qr<=xd;qval<=val;qpc<=npc;qpred<=x.pred;qbranch<=branch;
+   if(v[4]&&branch&&!replay)begin
     valid[wi]<=1; btag[wi]<=x.pc[31:1];target[wi]<=dest;
     if(!valid[wi]||btag[wi]!=x.pc[31:1])bht[wh]<=taken?2:1;
     else if(taken&&bht[wh]!=3)bht[wh]<=bht[wh]+1;
     else if(!taken&&bht[wh]!=0)bht[wh]<=bht[wh]-1;
    end
-   if(v[4]&&miss) recovery<=3;
+   if(redirect) recovery<=3;
    else if(recovery!=0) recovery<=recovery-1;
-   v[4]<=!stop&&v[3];
+   if(!replay)v[4]<=!raw&&v[3];
    if(!stop)begin
     v[3:0]<={v[2:0],iv}; x<=r;ra<=read_reg(rs);rb<=read_reg(rt);
+    rhs<=r.ctl[23]?r.imm:read_reg(rt);
+    seqpc<=r.pc+(r.ctl[24]?2:4);
+    relative<=r.pc+r.imm;
+    for(int j=0;j<6;j++)select_op[j]<=r.ctl[7:0]==8'(j);
+    select_op[6]<=r.ctl[7:0]>=6;
     r<=dec;dec<=f;
     f.pc<=fetch[63:32];f.ctl<=fetch[120:96];f.pred<=pred;
     f.imm<=fetch[33]?{fetch[143:128],fetch[95:80]}:fetch[95:64];

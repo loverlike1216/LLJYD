@@ -2,9 +2,9 @@
 from pathlib import Path
 import struct,subprocess,json,os,hashlib,datetime
 v=Path(__file__).resolve().parents[2]
-art=v/'artifacts/stage03'
-dest=v/'reports/stage03'
-log=(art/'r7268.log').read_text()
+art=v/'artifacts/stage03/r1'
+dest=v/'reports/stage03/revision'
+log=(art/'r768.log').read_text()
 def run(n,items):
  root=art/f'poc-{n:02}'
  runid=next(x[1].split('\\')[-1] for x in (s.split(' ',1) for s in log.splitlines()) if x[0]==f'{n:02}' and x[1].startswith(str(20300+n)))

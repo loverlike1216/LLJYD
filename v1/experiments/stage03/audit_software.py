@@ -3,11 +3,11 @@ import csv,hashlib,runpy,re,sys
 from pathlib import Path
 v=Path(__file__).resolve().parents[2]
 profile=runpy.run_path(str(v/'scripts/planning/profile.py'))
-work=v/'artifacts/stage03/poc-08'/sys.argv[1]
-assert work.resolve().parent==v/'artifacts/stage03/poc-08'
+work=v/'artifacts/stage03/r1/poc-08'/sys.argv[1]
+assert work.resolve().parent==v/'artifacts/stage03/r1/poc-08'
 def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 def lines(p):return p.read_text(errors='replace').splitlines()
-out=v/'reports/stage03/poc-08';out.mkdir(exist_ok=True,parents=True)
+out=v/'reports/stage03/revision/poc-08';out.mkdir(exist_ok=True,parents=True)
 rows=[]
 for name in profile['GROUPS']:
  d=work/name

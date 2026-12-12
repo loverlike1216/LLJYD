@@ -21,3 +21,7 @@
 ## D03-02 · 2026-12-12 · 实验复核
 
 v1，来源为 Codex 对证据提交 33c4fc9 的[工程判断](../v1/reports/stage03/REVALIDATE_DECISION.md)。REVISE。不得据此冻结正式架构。保留 B 优先、A′、A 和其他回退。IN-01/02 暂不纳入默认。原始 003–011 仍按[问题索引](PLANNING_PROBLEMS.md)追溯。新增 [P-20261212-012](../AI-problem/problem/P-20261212-012__stage03-gate.md) 为 OPEN，UTF-8 LF SHA256 为 2f391c57229ec1a193cc64811bdceb289caa1d9352b643442324ade6d66b5617。没有伪造 ChatGPT 正式决策。
+
+## D03-03 · 2026-12-12 · P-20261212-012 专项修订
+
+[用户明确批准](../AI-problem/decision/P-20261212-012__stage03-gate.md)在 v1 Stage 03 范围继续。已以 SHA-256、版本和问题 ID 核对原文。覆盖前条的等待修订审批，保持 5 ns、精度、延迟、资源和全部失败判退条件。四槽 B 和同深度 A′、其余回退路径均保留。普通分支沿用 codex/stage03-feasibility，基点 a00cf59，不授权 Stage 04。

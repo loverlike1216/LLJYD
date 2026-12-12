@@ -2,7 +2,7 @@
 import csv,hashlib,json,re,sys,math
 from pathlib import Path
 base=Path(__file__).resolve().parent
-v=base.parents[1];art=v/'artifacts/stage03';report=v/'reports/stage03'
+v=base.parents[1];art=v/'artifacts/stage03/r1';report=v/'reports/stage03/revision'
 strict='--verify' in sys.argv
 def digest(p):
  h=hashlib.sha256()

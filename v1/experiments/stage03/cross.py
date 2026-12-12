@@ -5,7 +5,7 @@ base=Path(__file__).resolve().parent
 v=base.parents[1];local=v/'env/.local';ms=local/'msys64'
 action,runid=sys.argv[1:]
 n={'testfloat':'03','spike':'02','atomic':'06','endian':'08'}[action]
-p=v/f'artifacts/stage03/poc-{n}'
+p=v/f'artifacts/stage03/r1/poc-{n}'
 run=(p/runid).resolve()
 assert run.parent==p and run.is_dir()
 work=p/(action+'-'+datetime.datetime.now().strftime('%H%M%S-%f'))
