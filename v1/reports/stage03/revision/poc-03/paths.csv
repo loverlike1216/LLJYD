@@ -1,0 +1,11 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+bank2,0,Default,c0,lane0/dut/sum_reg[11]/C,lane0/dut/fin_reg[q][25]/D,7.208,1.367,18.964,5.841,81.036
+bank2,10,Default,c10,lane10/dut/fin_reg[h][e][7]/C,lane10/dut/fused_reg[30]/D,7.355,2.611,35.500,4.744,64.500
+bank2,11,Default,c11,lane11/dut/smallv_reg[0]/C,lane11/dut/sum_reg[75]/D,7.888,5.596,70.942,2.292,29.058
+bank2,12,Default,c12,lane12/dut/sum_reg[63]/C,lane12/dut/fin_reg[sticky]/D,7.192,1.322,18.381,5.870,81.619
+bank2,13,Default,c13,lane13/dut/sum_reg[68]/C,lane13/dut/fin_reg[sticky]/D,6.898,1.219,17.672,5.679,82.328
+bank2,0,Explore,c0,lane0/dut/fin_reg[h][e][8]/C,lane0/dut/fused_reg[30]/D,6.949,2.614,37.619,4.335,62.381
+bank2,10,Explore,c10,lane10/dut/fin_reg[h][e][5]/C,lane10/dut/fused_reg[5]/R,6.655,1.273,19.127,5.382,80.873
+bank2,11,Explore,c11,lane11/dut/smallv_reg[0]_replica/C,lane11/dut/sum_reg[74]/D,7.580,5.489,72.412,2.091,27.588
+bank2,12,Explore,c12,lane12/dut/fin_reg[h][e][5]/C,lane12/dut/fused_reg[29]/D,7.220,2.711,37.550,4.509,62.450
+bank2,13,Explore,c13,lane13/dut/fin_reg[h][e][0]/C,lane13/dut/fused_reg[22]/D,7.033,2.590,36.828,4.443,63.172

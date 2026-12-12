@@ -1,0 +1,9 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+bank2,0,Default,c0,lane0/dut/den_reg[0]/C,lane0/dut/res_reg[5]/D,4.551,2.106,46.280,2.445,53.720
+bank2,1,Default,c1,lane1/launch_reg[48]/C,lane1/dut/direct_reg__0/PCIN[0],4.223,3.623,85.796,0.600,14.204
+bank2,2,Default,c2,lane2/dut/den_reg[8]/C,lane2/dut/answer_reg[14]/CE,5.423,1.939,35.754,3.484,64.246
+bank2,3,Default,c3,lane3/dut/res_reg[1]/C,lane3/dut/quo_reg[0]/D,5.848,3.509,60.006,2.339,39.994
+bank2,0,Explore,c0,lane0/launch_reg[31]/C,lane0/dut/hl_reg/A[15],1.608,0.379,23.576,1.229,76.424
+bank2,1,Explore,c1,lane1/launch_reg[44]/C,lane1/dut/direct_reg/PCIN[0],4.170,3.830,91.845,0.340,8.155
+bank2,2,Explore,c2,lane2/dut/den_reg[0]_replica/C,lane2/dut/rv_reg/D,5.157,2.284,44.287,2.873,55.713
+bank2,3,Explore,c3,lane3/dut/den_reg[2]_replica/C,lane3/dut/res_reg[4]/D,5.545,3.390,61.131,2.155,38.869

@@ -1,0 +1,13 @@
+batch,V,strategy,clock,source,destination,delay_ns,logic_ns,logic_pct,route_ns,route_pct
+bank2,0,Default,c0,lane0/dut/hi_reg[e][2]/C,lane0/dut/divresult_reg[23]/D,7.220,2.674,37.034,4.546,62.966
+bank2,1,Default,c1,lane1/dut/hi_reg[e][5]/C,lane1/dut/divresult_reg[28]/D,7.070,2.571,36.365,4.499,63.635
+bank2,2,Default,c2,lane2/dut/fin_reg[h][e][8]/C,lane2/dut/fused_reg[28]/D,7.120,2.646,37.165,4.474,62.835
+bank2,3,Default,c3,lane3/dut/fin_reg[h][e][4]/C,lane3/dut/fused_reg[30]/D,7.206,2.656,36.856,4.550,63.144
+bank2,4,Default,c4,lane4/dut/hi_reg[e][2]/C,lane4/dut/divresult_reg[29]/D,7.256,2.824,38.918,4.432,61.082
+bank2,5,Default,c5,lane5/dut/root_reg/C,lane5/dut/state_reg[r][20]/D,7.609,2.652,34.853,4.957,65.147
+bank2,0,Explore,c0,lane0/dut/fin_reg[h][e][2]_replica/C,lane0/dut/fused_reg[28]/D,6.908,2.592,37.519,4.316,62.481
+bank2,1,Explore,c1,lane1/dut/fin_reg[h][e][10]/C,lane1/dut/fused_reg[28]/D,7.326,2.591,35.365,4.735,64.635
+bank2,2,Explore,c2,lane2/dut/fin_reg[h][e][4]_replica/C,lane2/dut/fused_reg[30]/D,7.198,2.618,36.371,4.580,63.629
+bank2,3,Explore,c3,lane3/dut/fin_reg[h][e][2]/C,lane3/dut/fused_reg[28]/D,7.096,2.629,37.048,4.467,62.952
+bank2,4,Explore,c4,lane4/dut/hi_reg[e][2]/C,lane4/dut/divresult_reg[29]/D,7.245,2.824,38.980,4.421,61.020
+bank2,5,Explore,c5,lane5/dut/root_reg_replica/C,lane5/dut/state_reg[r][26]/D,7.274,2.733,37.571,4.541,62.429

@@ -1,0 +1,9 @@
+V,strategy,WNS,TNS,WHS,THS,WPWS,TPWS,LUT,FF,RAMB36eq,DSP,dut_lut,dut_ff,start,end,delay,logic,route
+0,Default,-1.418,-149.974,0.098,0.0,1.646,0.0,2878,1321,0.0,2,2682,1146,lane0/dut/u_reg[bits][30]/C,lane0/dut/fin_reg[q][4]/D,6.376,1.273,5.103
+1,Default,-1.477,-111.391,0.101,0.0,1.646,0.0,1826,703,0.0,2,1630,556,lane1/dut/u_reg[cap][63]/C,lane1/dut/fin_reg[h][e][9]/D,6.503,1.999,4.504
+2,Default,0.041,0.0,0.117,0.0,2.0,0.0,811,411,0.0,0,616,297,lane2/dut/ax_reg[m][5]/C,lane2/dut/state_reg[r][25]/D,4.916,2.062,2.854
+3,Default,0.078,0.0,0.122,0.0,2.0,0.0,763,377,0.0,0,570,264,lane3/dut/first_reg[mag][20]/C,lane3/dut/second_reg[norm][20]/D,4.953,1.212,3.741
+0,Explore,-1.402,-145.238,0.098,0.0,1.646,0.0,2898,1324,0.0,2,2702,1149,lane0/dut/u_reg[cap][49]/C,lane0/dut/fin_reg[h][e][9]/D,6.387,1.917,4.470
+1,Explore,-1.273,-102.142,0.101,0.0,1.646,0.0,1859,712,0.0,2,1663,562,lane1/dut/u_reg[bits][59]_replica/C,lane1/dut/fin_reg[q][20]/D,6.228,1.219,5.009
+2,Explore,0.044,0.0,0.117,0.0,2.0,0.0,811,411,0.0,0,616,297,lane2/dut/hi_reg[e][3]/C,lane2/dut/div_aligned_reg[q][0]/D,4.914,1.083,3.831
+3,Explore,0.077,0.0,0.122,0.0,2.0,0.0,768,377,0.0,0,575,264,lane3/dut/first_reg[biased][0]/C,lane3/dut/second_reg[tail]/D,4.881,1.009,3.872
