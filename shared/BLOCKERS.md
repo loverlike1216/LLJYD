@@ -1,9 +1,15 @@
-# LLJYD v1 · 未解决项
+# 未闭环项目 · Stage 02 结束时
 
-| 事项 | 状态 | 对 Stage 02 的影响 | 后续验收条件 |
+[问题与哈希](PLANNING_PROBLEMS.md) / [当前基线](../v1/reports/planning/BASELINE_AUDIT.md) / [风险](../v1/docs/planning/RISK_REGISTER.md)
+
+|问题|实况|最早阻塞|解除条件|
 |---|---|---|---|
-| WSL 2 Linux 主机 | BLOCKED | Windows 便携环境支持当前路线规划。规划时保留 Linux 构建条件。 | DISM 3010，重启后检查 WSL 版本、虚拟化、发行版和项目内路径。见 [P-20261212-001](../AI-problem/problem/P-20261212-001__wsl-restart.md)。 |
-| ACT4 的 Sail 参考链 | BLOCKED / PENDING_DUT | 可规划 ACT4 接入，DUT 设计及签核须等待配置和可用参考宿主。 | 已获取 ACT4。该提交要求 Sail 0.17.1 及相应 UDB 配置，发布二进制覆盖 Linux/macOS。补齐 Sail/UDB、内存映射、退出与中断宏，然后运行 ACT4。见 [P-20261212-002](../AI-problem/problem/P-20261212-002__act4-reference-host.md)。 |
-| 竞赛平台与统一材料 | BLOCKED | 可规划与官方接口解耦的候选方案。正式引脚、工具版本、数字孪生模板和板级资源预算等待官方。 | 领取实验箱、器件和版本、CPU 接入规范、统一 COE、总决赛 Linux 细则。 |
-| RT-Thread/CoreMark-Pro 运行集成 | PENDING_DUT | 已有可链接 ELF 证据供规划。 | 需要正式平台的 RT-Thread BSP、UART、可靠计时、工作负载校验、双精度软件库和正式运行验收。CoreMark 的 Newlib `nosys.specs` 链接只用于阶段构建能力。 |
-| Vitis 项目运行 | NOT_VERIFIED | Stage 02 可基于实测 Vivado/XSIM 链规划。 | 如果官方要求 Vitis，再按正式版本复核本机包装器、工作空间和实际构建。 |
+|用户审批|Stage 02 提案未正式采纳|Stage 03 启动|用户明确批准实验范围。Stage 04 冻结另审|
+|001 WSL|系统已重启，两个功能已启用，wsl --status 返回 50，发行版不可用|Linux 宿主相关操作|授权后安装运行包及批准位置的发行版，实际运行验证。Windows 独立实验可规划|
+|002 ACT4|锁定源在位，Sail 和 DUT 配置不全|架构自检生成和正式 DUT|Sail 0.17.1、UDB、内存图、宏、参考与 DUT 自检全部留证|
+|003–009 路线|依赖、精度、缓存、特权、创新和时序只有假设|Stage 04 选型|各 POC 过关或已验回退并复审|
+|010 平台|模板、器件、COE、上板计次、Linux 系统细节未从公开资料确认|正式壳和验收|核实工作台、授权、计数值与台架配置，独立本地探针可先行|
+|011 软件|SP 分层编译问题已隔离重建，原始构建仅证链接。无正式 BSP、计时、运行结果|国赛软件有效性|正式选项、同 ABI、精度、库、原校验、UART、计时与九项实机闭环|
+|工具包装|Vitis HLS CSIM 已通过，嵌入式工程未核实，Vivado 版本命令退出 1|若官方需 Vitis 或新实现批次失败|按正式版本核对组件，Vivado 脚本必须同时核对结果标志、退出码与实际实现报告|
+
+以上限制不阻止本次条件化技术规划，未获系统变更、工具迁移、板测或付费新授权。

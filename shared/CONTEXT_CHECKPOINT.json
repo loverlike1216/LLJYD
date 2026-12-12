@@ -1,64 +1,77 @@
 {
-  "checkpoint_id": "CP-20261212-001",
   "project_id": "LLJYD",
+  "project_name": "LLJYD",
   "repository": "https://github.com/loverlike1216/LLJYD.git",
-  "branch": "stage01/environment-setup",
-  "base_commit": "496f885460e3c044b5b9fdf1ab29a9d1b6f9cb8a",
-  "head_commit": "b148bf86af4c0637af7cace1be92a7a0a29eeb67",
+  "workspace_path": "E:\\Codex_project\\JYD",
+  "branch": "stage02/technical-planning",
+  "base_commit": "6b1ae90981f220f2da13f81524342e9effc284df",
   "active_version": "v1",
+  "current_stage": "Stage 02 / TECHNICAL_PLANNING",
+  "route_status": "PENDING_POC",
+  "open_ai_problems": [
+    "P-20261212-001",
+    "P-20261212-002",
+    "P-20261212-003",
+    "P-20261212-004",
+    "P-20261212-005",
+    "P-20261212-006",
+    "P-20261212-007",
+    "P-20261212-008",
+    "P-20261212-009",
+    "P-20261212-010",
+    "P-20261212-011"
+  ],
+  "critical_issues": [],
+  "checkpoint_id": "CP-20261212-002",
   "version_status": "ACTIVE",
-  "current_stage": "Stage 01 / ENVIRONMENT_SETUP",
-  "checkpoint_reason": "Stage 01 verification and handoff",
-  "architecture_ref": "shared/CONTEXT_CHECKPOINT.md",
-  "created_at": "2026-12-12",
-  "status": "VALID",
+  "checkpoint_reason": "Technical planning handoff before user approval",
+  "head_commit": "1e66cb771f4aba9af9d14cba52a7f8491e3d4f6b",
   "quality_gate": "ACCEPT WITH LIMITATIONS",
+  "architecture_ref": "v1/docs/planning/SYSTEM_ARCHITECTURE.md",
   "completed": [
-    "Windows portable environment provisioned",
-    "ENV-001 through ENV-008 passed",
-    "SOFTWARE and TOOLS passed in the same fresh run",
-    "Handoff and toolchain locks recorded"
+    "Reconciled PR #1 merge and Stage 01 evidence",
+    "Rechecked public requirements and tool limitations",
+    "Repeated isolated SP build and static ELF analysis",
+    "Proposed architecture, verification matrix, risks, experiments and review packet"
   ],
   "next_actions": [
-    "Wait for explicit Stage 02 authorization",
-    "Recheck official resource availability before freezing dependent decisions"
+    "Stop at Stage 02. Await user review and explicit Stage 03 authorization.",
+    "Review problems 003-011 against evidence before freezing anything"
   ],
   "active_decisions": [
     "shared/DECISIONS.md"
   ],
   "blockers": [
-    "WSL 2 restart and distro validation pending",
-    "ACT4 Sail reference chain and DUT configuration pending",
-    "Official FPGA platform and contest resources pending"
+    "User approval required before Stage 03",
+    "Target hardware, official workbench and Linux spec missing",
+    "WSL runtime and ACT4/Sail pending",
+    "Benchmark precision and runtime validation pending"
   ],
-  "critical_issues": [],
   "latest_validation": [
-    "v1/artifacts/environment/fresh-20261212-104450/results.json",
-    "v1/reports/environment/RUN_EVIDENCE.json"
+    "v1/reports/planning/WORKLOAD_STATIC.json",
+    "v1/reports/planning/BOUNDS.json",
+    "v1/scripts/planning/check.py"
   ],
   "known_limitations": [
-    "FPGA implementation evidence is for a tool-smoke candidate part",
-    "RT-Thread reference BSP and CoreMark-Pro nine ELFs are build-only",
-    "Vitis project flow remains unverified"
+    "No DUT, timing result, official FPGA profile or Linux proof",
+    "No independent Stage 02 sign-off"
   ],
   "do_not_change": [
-    "Preserve user-owned AX7020 materials",
-    "Use active version v1 until user approves migration",
-    "Keep restricted contest and proprietary files out of public Git"
+    "Original AX7020 materials and local user files",
+    "Stage 01 test evidence and software inputs",
+    "Version and stage without user approval"
   ],
   "invariants": [
-    "Independent smoke test scope",
-    "No CPU architecture freeze in Stage 01",
-    "New stage requires explicit user authorization"
-  ],
-  "open_ai_problems": [
-    "P-20261212-001",
-    "P-20261212-002"
+    "One maintained core",
+    "National CPU, IP and configuration identical across images",
+    "No public redistribution of restricted materials"
   ],
   "evidence_refs": [
-    "v1/reports/environment/ENVIRONMENT_VALIDATION.md",
-    "v1/reports/environment/SIMULATION_REPORT.md",
-    "v1/reports/environment/RUN_EVIDENCE.json"
+    "v1/reports/planning/BASELINE_AUDIT.md",
+    "v1/reports/planning/WORKLOAD_ANALYSIS.md",
+    "shared/PLANNING_PROBLEMS.md"
   ],
-  "resume_from": "v1/reports/environment/STAGE01_HANDOFF.md"
+  "resume_from": "v1/reports/planning/STAGE02_HANDOFF.md",
+  "created_at": "2026-12-12",
+  "status": "VALID"
 }
