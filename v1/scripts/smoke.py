@@ -101,11 +101,12 @@ class Smoke:
             record["exit_code"] = result.returncode
             output = logfile.read_text(encoding="utf-8", errors="replace")
             record["marker_found"] = marker in output if marker else None
-            record["outcome"] = "FAIL" if result.returncode else "PASS"
+            passed = not negative and not result.returncode and (not marker or marker in output)
+            record["outcome"] = "PASS" if passed else "FAIL"
             if negative and result.returncode and marker and marker in output:
                 record["outcome"] = "EXPECTED_FAILURE_DETECTED"
                 return output
-            check(not negative and not result.returncode and (not marker or marker in output),
+            check(passed,
                   f"{name}: exit {result.returncode}, expected marker {marker!r}; see {logfile}")
             return output
         except (OSError, subprocess.TimeoutExpired):
