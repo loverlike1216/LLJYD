@@ -101,7 +101,9 @@ def simulations(root,dst,number,need):
     vecsha=text(wd/'vectors.sha256')
     if strict:assert vecsha==digest(wd/'vectors.bin')
     if int(seed)==20300+number:
-     assert 'XSIM_MATCH' in text(wd/'xsim.log') and 'MISMATCH' in text(wd/'negative.log')
+     xsim=text(wd/'xsim.log')
+     assert re.search(r'XSIM_MATCH\s+256\b',xsim) and not re.search('^(?:Fatal|Error|ERROR):',xsim,re.M)
+     assert 'MISMATCH' in text(wd/'negative.log')
      assert (wd/'sample.vcd').stat().st_size>100
     for c in cmd:
      if c['dir']==wd.name:files.append(dict(**k,log=c['log'],exit=c['code'],s=c['seconds'],sha256=c['sha']))

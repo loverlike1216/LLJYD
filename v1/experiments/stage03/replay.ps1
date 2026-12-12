@@ -37,6 +37,7 @@ foreach ($seq in @('21','3','45','768')) {
     Invoke-LabPython regression $ids | Tee-Object "$art/r$tag.log"
 }
 Invoke-LabPython adversarial | Tee-Object "$art/edges.log"
+Invoke-LabPython closure/issue
 foreach ($item in @('02 spike','03 testfloat','06 atomic','08 endian')) {
     $n,$task=$item.Split(' ')
     $run=(Get-ChildItem "$art/poc-$n" -Directory | Where-Object Name -match '^\d{4}-' | Sort-Object CreationTime | Select-Object -First 1).Name
@@ -45,6 +46,7 @@ foreach ($item in @('02 spike','03 testfloat','06 atomic','08 endian')) {
 & "$env:LLJYD_LOCAL/msys64/usr/bin/bash.exe" -lc 'bash v1/experiments/stage03/software.sh' | Tee-Object "$art/software.log"
 if ($LASTEXITCODE) { throw 'reference builds failed' }
 Invoke-LabPython audit_software @((Get-Item "$art/poc-08/software.*").Name)
+Invoke-LabPython image_replay
 & "$base/implement.ps1" -Poc 2,1,3,4,5,6,7,8
 Push-Location (New-Item -ItemType Directory "$art/refine2")
 try {
@@ -60,6 +62,22 @@ Invoke-LabPython extra @('08/memory')
 Invoke-LabPython closure/build @('emit')
 Invoke-LabPython closure/sim @('0','1','2','3','4')
 Invoke-LabPython closure/build @('impl')
+Invoke-LabPython closure/queue_bank @('emit')
+Invoke-LabPython closure/sim @('queue','0','1','2','3')
+Invoke-LabPython closure/queue_bank @('impl')
+Invoke-LabPython closure/parallel @('emit')
+Invoke-LabPython closure/sim @('parallel2','0')
+Invoke-LabPython closure/parallel @('impl')
+Invoke-LabPython closure/netlist
+Invoke-LabPython closure/slot_owner @('emit')
+Invoke-LabPython closure/sim @('slot','0','1','2','3')
+Invoke-LabPython closure/slot_owner @('impl')
+Invoke-LabPython closure/drain @('emit')
+Invoke-LabPython closure/sim @('drain','0','1','2','3')
+Invoke-LabPython closure/drain @('impl')
+Invoke-LabPython extra @('04/drain_late','0')
+Invoke-LabPython extra @('04/drain_late','1')
+Invoke-LabPython closure/late_fault
 Invoke-LabPython collect @('--verify')
 Invoke-LabPython compare
 Invoke-LabPython threshold

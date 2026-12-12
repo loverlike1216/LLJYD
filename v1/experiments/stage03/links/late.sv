@@ -35,7 +35,8 @@ module probe #(parameter integer V=0)(
  assign diag={old_tag,latest_tag,generation,old_cancelled,old_seen,queued,committed,valid};
  assign y={16'b0,old_tag==latest_tag,old_seen,queued,committed,10'b0,slot,result};
  always_ff @(posedge clk) begin
-  if(rst||kill)begin phase<=IDLE;generation<=0;valid<=0;end
+  // The commit port compares destination tags even on its first idle cycle.
+  if(rst||kill)begin phase<=IDLE;generation<=0;valid<=0;slot<=0;end
   else case(phase)
    IDLE:if(send_old)begin
     phase<=FLUSH;slot<=d[97:96];old_tag<=generation;valid[d[97:96]]<=1;

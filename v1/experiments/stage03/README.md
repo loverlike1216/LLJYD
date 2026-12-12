@@ -49,3 +49,24 @@ if ($LASTEXITCODE) { throw 'extra' }
 本机按组分批运行并做过失败重试。整合入口只做语法和已有目录保护验证，尚未在第二台机器整轮执行。过往失败输入不会由新一轮自动重造。签核应分别核对版本、源摘要、机型、工具、DCP 以及行为回归。物理实现不保证跨次字节一致。生成脚本会写同名摘要，历史签核以对应 Git 提交为准。
 
 03 的 V10 至 V13 是带公共外壳的限操作选择，可能残留未激活的数据路径。额外 isolate.py 自动从已验证源提取各运算输出的组合逻辑和寄存器，复测各自的物理代价。04 的 guard 和 05 的 wb 单独用 extra.py 运行。批量脚本在本机等价策略下正式运行前请确保有充足的内存和磁盘及合法可用的 Vivado 许可证。Windows 下的 AMD 7 系列器件实现记录见各级报告。
+
+### 专项修订复核
+
+PowerShell 7 在根目录执行以下入口。全量复跑需要全新输出目录，禁止清除历史证据腾出目录。已有输出优先只读审计。
+
+~~~powershell
+. ./v1/scripts/activate.ps1
+$py="$env:LLJYD_LOCAL/venv/Scripts/python.exe"
+& $py -B v1/experiments/stage03/check_reports.py --local
+if ($LASTEXITCODE) { throw 'Evidence check failed' }
+~~~
+
+closure/queue_bank.py 追加同壳、同种子、同样四个队列配置的退休写隔离实验。image_replay.py 读本机九个 ELF，每个独立窗口先写字、后回读所有字节，再向越界地址发请求。按 PT_LOAD 还原文件与清零区，窗口基址每次由测试驱动映射到零。SRAM 中没有同时容纳全部程序，未实现分页或 DDR，也没有执行基准算法。
+
+audit_revision.py 在 collect、compare 及辅助任务完成后运行，校验模拟源、物理输入、初次实验输入、额外切分和协议联测。check_reports.py 不加 --local 可在只有公开表格的环境复核内部一致性。原始实验输出只在执行机保存，签核读取时须区分 Git 规范化换行和运行时原始字节。
+
+### 补充实验与恢复
+
+- [修订交接](../../reports/stage03/revision/STAGE03_HANDOFF.md)汇总八项原型。closure 生成的 poc-09 仅用作共用 Tcl 的隔离输入目录，保存 01–04 的补充变体。每个目录实际变体按 [audit_revision.py](audit_revision.py) 的 banks 映射核对。queue、slot、drain 依次增加存储写隔离、按槽检测、读数据寄存。A′ 与 B 在同一批配对。04/drain_late 复用两个 M8 端点和原测试向量，closure/late_fault.py 对独立副本做取消条件故障注入。
+- closure/parallel.py 的 parallel2 V0 是完整六拍浮点通路，V1–V3 用于隔离各输出的物理路径。closure/netlist.py 从两份布线 DCP 导出 funcsim 网表，复用同一组输入和五标志期望。只对 V0 做无 SDF 的 XSIM 功能复核，时序以布线报告判定。
+- 已有 Default 成功且 Explore 中断的特定本机批次可以在核对进程已结束后，用 resume_explore.py 加批次名 poc-07/bank2、poc-08/impl2、cut3 或 queue，从 optimized.dcp 继续。只适用于本轮中断状态。正常重放使用 replay.ps1。检查点和已有日志保护会阻止重复执行。

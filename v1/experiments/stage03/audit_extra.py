@@ -9,6 +9,8 @@ def routed(d):
  for st in ['Default','Explore']:
   wd=d/st
   res=resources(wd/'hier.rpt')
+  assert not re.search(r'^\|\s+\S+\s+\|\s+(Error|Critical Warning)\s*\|',text(wd/'drc.rpt'),re.M),wd
+  assert not re.search(r'checking \w+ \([1-9]',text(wd/'timing.rpt')),wd
   assert 'routing errors' in text(wd/'route.rpt') and re.search(r'routing errors\.+\s*:\s*0\s*:',text(wd/'route.rpt'))
   for lane,usage in res.items():
    val=times(text(wd/'timing.rpt'),'all' if lane<0 else 'c'+str(lane))
@@ -16,21 +18,54 @@ def routed(d):
   for f in [wd/'routed.dcp',*sorted(wd.glob('*.rpt'))]:add(f)
 def local(n):return art/f'poc-{n:02}'
 def latest(n,pattern):return max(local(n).glob(pattern),key=lambda x:x.stat().st_mtime_ns)
+aux=[]
 for n,slug in [(4,'guard'),(5,'wb')]:
  d=latest(n,slug+'-*')
- assert 'BATCH_DONE' in text(d/'console.log')
+ log=text(d/'console.log').splitlines()
+ assert 'BATCH_DONE' in log and not any(line.startswith('ROUTE_ERROR') for line in log)
+ for strategy in ('Default','Explore'):
+  assert f'ROUTED {n:02}/{slug} 0 {strategy}' in log
+ for cmd in json.loads(text(d/'commands.json')):
+  assert cmd['rc']==(3 if Path(cmd['log']).name=='negative.log' else 0) and digest(d/cmd['log'])==cmd['sha'],cmd['log']
  for j in range(3):
   run=d/str(20300+n+j)
   for k in [0,1]:
    p=run/f'run{k}.log'
-   assert 'RTL_MATCH' in text(p);add(p)
+   count=100256 if n==4 else 262400
+   assert text(p).rstrip().endswith('RTL_MATCH '+str(count))
+   add(p)
+   for g,line in re.findall(r'^(\d+) (n=.+)$',text(p),re.M):
+    x=dict(t.split('=',1) for t in line.split())
+    aux.append(dict(unit=slug,seed=run.name,stress=k,group=g,n=x['n'],cycles=x['cycles'],latency=x['latency'],log=digest(p)))
   assert 'MISMATCH' in text(run/'negative.log')
   add(run/'vectors.bin');add(run/'negative.log');add(run/'sample.vcd')
   if not j:
    assert re.search(r'XSIM_MATCH\s+256',text(run/'xsim.log'))
+   assert not re.search('^(?:Fatal|Error|ERROR):',text(run/'xsim.log'),re.M)
    add(run/'xsim.log')
  add(d/'console.log');add(d/'commands.json')
  routed(d/'v0')
+ # A repeated standalone guard run was already queued before recovery.
+ # Cross-check it without counting the same stimuli twice.
+ if slug=='guard':
+  for other in local(n).glob('guard-*'):
+   if other==d:continue
+   assert 'BATCH_DONE' in text(other/'console.log').splitlines()
+   add(other/'console.log')
+   for seed in ('20304','20305','20306'):
+    for filename in ('vectors.bin','run0.log','run1.log'):
+     f=other/seed/filename
+     assert digest(f)==digest(d/seed/filename),f
+     add(f)
+   for strategy in ('Default','Explore'):
+    original=other/'v0'/strategy
+    current=d/'v0'/strategy
+    assert times(text(original/'timing.rpt'),'all')==times(text(current/'timing.rpt'),'all')
+    assert resources(original/'hier.rpt')==resources(current/'hier.rpt')
+    for filename in ('timing.rpt','hier.rpt','routed.dcp'):
+     add(original/filename)
+assert sum(int(x['n']) for x in aux)==6*(100256+262400)
+table(report/'AUX_RESULTS.csv',aux)
 if (local(3)/'slices/done.txt').exists():
  routed(local(3)/'slices')
  add(local(3)/'slices/poc-03/src/probe.sv')

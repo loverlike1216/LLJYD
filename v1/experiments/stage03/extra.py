@@ -5,10 +5,11 @@ base=Path(__file__).resolve().parent;v=base.parents[1];local=v/'env/.local'
 ms=local/'msys64';viv=Path(os.environ['LLJYD_VIVADO_BIN'])
 kind=sys.argv[1]
 links={'04/late':[(2,'m8'),(4,'commit_q')],'08/memory':[(5,'cache'),(6,'translate'),(8,'bridge')]}
+links['04/drain_late']=links['04/late']
 assert kind in ['05/wb','04/guard',*links]
 name=kind.split('/')[1]
 variant=int(sys.argv[2]) if len(sys.argv)>2 else 0
-assert variant==0 or (kind=='04/late' and variant==1)
+assert variant==0 or (kind in ('04/late','04/drain_late') and variant==1)
 src=base/('poc-'+kind)
 root=v/'artifacts/stage03/r1'/('poc-'+kind.split('/')[0])/(kind.split('/')[1]+'-'+datetime.datetime.now().strftime('%H%M%S-%f'))
 root.mkdir();os.chdir(root);print(root,flush=True)
@@ -18,9 +19,11 @@ def call(k,argv,marker='',code=0):
  p=Path(k+'.log');start=time.monotonic()
  with p.open('wb') as f:r=subprocess.run(list(map(str,argv)),stdout=f,stderr=f)
  s=p.read_text(errors='replace')
- calls.append(dict(cmd=list(map(str,argv)),rc=r.returncode,sec=time.monotonic()-start,sha=hashlib.sha256(p.read_bytes()).hexdigest(),log=p.name))
+ calls.append(dict(cmd=list(map(str,argv)),rc=r.returncode,sec=time.monotonic()-start,sha=hashlib.sha256(p.read_bytes()).hexdigest(),log=str(p.resolve().relative_to(root))))
  Path('commands.json').write_text(json.dumps(calls,indent=2))
  if r.returncode!=code or marker not in s:raise RuntimeError(s[-1200:])
+ if k=='xsim' and any(line.startswith(('Error:','ERROR:','Fatal:')) for line in s.splitlines()):
+  raise RuntimeError(s[-1200:])
  print(k,r.returncode,flush=True)
 def unix(p):
  s=p.as_posix()
@@ -31,10 +34,14 @@ if kind in links:
  design=root/'link.sv'
  units=[]
  for n,unit in links[kind]:
-  t=(base/f'poc-{n:02}/src/probe.sv').read_text()
+  rtl=base/f'poc-{n:02}/src/probe.sv'
+  if name=='drain_late' and n==4:
+   rtl=v/'artifacts/stage03/r1/drain/poc-09/src/probe.sv'
+  t=rtl.read_text()
   assert t.count('module probe #')==1
   units.append(t.replace('module probe #','module '+unit+' #'))
- design.write_text('\n'.join(units+[(base/'links'/(name+'.sv')).read_text()]))
+ harness='late' if name=='drain_late' else name
+ design.write_text('\n'.join(units+[(base/'links'/(harness+'.sv')).read_text()]))
  Path('link.json').write_text(json.dumps(dict(name=name,V=variant,sha=hashlib.sha256(design.read_bytes()).hexdigest())))
 sv=unix(design)+' '+unix(base/'bench.sv')
 flags=f'--assert --top-module bench -GV={variant} --timescale 1ns/1ps -Wno-fatal {sv}'

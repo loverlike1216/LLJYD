@@ -1,7 +1,7 @@
 '''Build an isolated timing bank from the first revision. Only path-specific deltas differ.
 Lane 0 = F six stages, 1 = deep diagnostic, 2 = staged early-out M, 3/4 = static/trained issue.'''
 from pathlib import Path
-import shutil,os,hashlib,json,sys,subprocess,time
+import shutil,os,sys,subprocess,time
 here=Path(__file__).resolve().parent
 base=here.parent
 art=base.parents[1]/'artifacts/stage03/r1'
@@ -83,16 +83,25 @@ def emit(d):
 endmodule''')
  (src/'probe.sv').write_text('\n'.join(modules))
  shutil.copyfile(base/'shell.sv',d/'shell.sv')
-def run(d):
- os.chdir(d)
- os.environ.update(TEMP=str(d),TMP=str(d))
- cmd=[str(Path(os.environ['LLJYD_VIVADO_BIN'])/'vivado.bat'),'-mode','batch','-source',str(base/'bank.tcl'),'-tclargs',d.as_posix(),'09','xc7z020clg400-2','5','0','1','2','3','4']
- start=time.monotonic()
- with open('console.log','wb') as f:rc=subprocess.run(cmd,stdout=f,stderr=f).returncode
- Path('done.txt').write_text(f'exit {rc} elapsed {time.monotonic()-start:.2f}')
- assert rc==0 and 'BATCH_DONE' in Path('console.log').read_text(errors='replace')
+
+def impl(directory, count=4):
+    """Implement the bank with both directives and protect earlier runs."""
+    log = directory/'console.log'
+    if any((directory/name).exists() for name in ['optimized.dcp','Default','Explore','done.txt']):
+        raise FileExistsError(directory)
+    vivado = Path(os.environ['LLJYD_VIVADO_BIN'])/'vivado.bat'
+    cmd = [str(vivado), '-mode', 'batch', '-source', str(base/'bank.tcl'),
+           '-tclargs', directory.as_posix(), '09', 'xc7z020clg400-2', '5', *map(str,range(count))]
+    env = dict(os.environ, TEMP=str(directory), TMP=str(directory))
+    start = time.monotonic()
+    with log.open('xb') as output:
+        rc = subprocess.run(cmd, cwd=directory, stdout=output, stderr=output, env=env).returncode
+    (directory/'done.txt').write_text(f'exit {rc} elapsed {time.monotonic()-start:.2f}')
+    if rc or 'BATCH_DONE' not in log.read_text(errors='replace').splitlines():
+        raise RuntimeError(log)
+
 if __name__=='__main__':
  d=art/'cut3'
  if sys.argv[1]=='emit':emit(d)
- elif sys.argv[1]=='impl':run(d)
+ elif sys.argv[1]=='impl':impl(d, count=5)
  else:raise ValueError(sys.argv)

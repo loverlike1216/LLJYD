@@ -1,5 +1,7 @@
 """Rebuild, replay the identical three seeds and alternate simulator for each new lane."""
-from build import art,base,os,time,Path,sys,subprocess,hashlib,shutil,json
+import os, time, sys, subprocess, hashlib, shutil, json
+from pathlib import Path
+from build import art, base
 v=base.parents[1];local=v/'env/.local';ms=local/'msys64'
 viv=Path(os.environ['LLJYD_VIVADO_BIN'])
 def unix(p):
@@ -10,14 +12,16 @@ def sha(p):
  with p.open('rb') as f:
   for chunk in iter(lambda:f.read(1048576),b''):h.update(chunk)
  return h.hexdigest()
-root=art/'cut3'
+queue=sys.argv[1] in ('queue','slot','drain')
+parallel=sys.argv[1]=='parallel2'
+root=art/(sys.argv[1] if parallel or queue else 'cut3')
 design=root/'poc-09/src/probe.sv'
 os.environ.update(MSYSTEM='UCRT64',CHERE_INVOKING='1')
 env=dict(os.environ)
 env['PATH']=str(ms/'ucrt64/bin')+';'+env['PATH']
-for lane in map(int,sys.argv[1:]):
- n,original=[(3,0),(3,0),(2,2),(1,1),(1,2)][lane]
- sources=(art/('r3.log' if n==3 else 'r21.log')).read_text()
+for lane in map(int,sys.argv[2 if queue or parallel else 1:]):
+ n,original=(4,lane) if queue else [(3,0),(3,0),(2,2),(1,1),(1,2)][lane]
+ sources=(art/('r45.log' if queue else 'r3.log' if n==3 else 'r21.log')).read_text()
  paths=[Path(s.split(' ',2)[2])/f'v{original}' for s in sources.splitlines() if s.startswith(f'{n:02} ')]
  assert len(paths)==3
  wd=root/f'v{lane}';wd.mkdir();os.chdir(wd)
@@ -30,6 +34,8 @@ for lane in map(int,sys.argv[1:]):
   (wd/'commands.json').write_text(json.dumps(commands,indent=2))
   t=p.read_text(errors='replace')
   if r.returncode!=code or mark not in t:raise RuntimeError((p,r.returncode,t[-1200:]))
+  if k=='xsim' and any(line.startswith(('Error:','ERROR:','Fatal:')) for line in t.splitlines()):
+   raise RuntimeError((p,t[-1200:]))
   print(lane,k,r.returncode,flush=True)
  flags=f"--assert --top-module bench -GV={lane} --timescale 1ns/1ps -Wno-fatal {unix(design)} {unix(base/'bench.sv')}"
  run('lint',[ms/'usr/bin/bash.exe','-lc','verilator --lint-only '+flags])
@@ -44,7 +50,7 @@ for lane in map(int,sys.argv[1:]):
   Path('vectors.sha256').write_text(digest)
   if i==0:run('negative',[exe,1,0,seed,1,1,n],'MISMATCH',3,True)
   for stress in ([0,1] if i<3 else [0]):
-   total=31747632 if i==3 else [0,327936,970944,6643616][n]
+   total=31747632 if i==3 else [0,327936,970944,6643616,500256][n]
    run(f'run{stress}',[exe,0,stress,seed,1,1,n],f'RTL_MATCH {total}',usepath=True)
   if i==0:
    shutil.copyfile(src/'sample.txt','sample.txt')
