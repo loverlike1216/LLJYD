@@ -1,0 +1,39 @@
+{
+  "score_checks": 11,
+  "scenarios": {
+    "A": {
+      "mhz": 220,
+      "cpi": 1.785,
+      "ipc": 0.5602,
+      "ms_per_million": 8.1136
+    },
+    "B": {
+      "mhz": 210,
+      "cpi": 1.59,
+      "ipc": 0.6289,
+      "ms_per_million": 7.5714
+    },
+    "C": {
+      "mhz": 180,
+      "cpi": 1.345,
+      "ipc": 0.7435,
+      "ms_per_million": 7.4722
+    }
+  },
+  "exact_digits": {
+    "seed": 20261212,
+    "n": 65536,
+    "div_sqrt_triples": [
+      112980,
+      110348
+    ],
+    "with_triples": [
+      56774,
+      56347
+    ],
+    "mean_potential_digit_steps_saved": [
+      3.4478759765625,
+      3.3675537109375
+    ]
+  }
+}

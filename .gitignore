@@ -12,3 +12,4 @@ __pycache__/
 *.bit
 *.elf
 *.bin
+/v1/artifacts/planning/

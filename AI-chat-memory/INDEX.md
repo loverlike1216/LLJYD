@@ -1,3 +1,5 @@
 # ChatGPT 会话来源索引
 
 用户尚未指定可定位的 ChatGPT-chat 页面。当前工程输入来自 Codex 对话中用户直接提供的 Stage 01 执行要求，工程摘要见 [AI 交互索引](../AI-interaction-memory/INDEX.md)。
+
+Stage 02 仅访问了当前用户提交的任务文件。[外部历史导入状态](CHAT_MEMORY_IMPORT_REQUIRED.md)为 BLOCKED，未把转述作原始评审记录。

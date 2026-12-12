@@ -5,5 +5,7 @@
   "upgrade_pending": false,
   "pending_target": null,
   "frozen_versions": [],
-  "legacy_versions": []
+  "legacy_versions": [],
+  "version_status": "ACTIVE",
+  "last_reviewed_stage": "Stage 02 / TECHNICAL_PLANNING"
 }

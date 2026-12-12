@@ -15,3 +15,13 @@
 ## 恢复入口
 
 从 [Stage 01 交接](v1/reports/environment/STAGE01_HANDOFF.md) 和 [正式验收](shared/ACCEPTANCE.md) 恢复。实际 HEAD、工具覆盖和阻塞以 Git、验证记录及 [Checkpoint](shared/CONTEXT_CHECKPOINT.md) 为准。
+
+## 2026-12-12 · Stage 02 授权与范围变更
+
+用户以 Stage 02 正式任务替代上文的等待状态。继续 v1，从 PR #1 合并点 6b1ae90 在 stage02/technical-planning 开展规划。仅允许调研、环境复核、隔离的分析脚本、数学探针与文档交接。完成后停止。架构审批和启动 Stage 03 必须由用户决定。未经验证不得使用计数器的时序或参考软件结果推断正式 CPU 能力。
+
+全国总决赛优先，三阶段一份核心 RTL，国赛 Linux 与九项评测同核、同配置、同 IP，默认同一位流。候选 210–250 MHz 只用于探索。官方台架未知，保留本机资料与原有未跟踪文件。精度传播问题和外存风险见 [静态分析](v1/reports/planning/WORKLOAD_ANALYSIS.md)，现有环境事实见 [本轮审计](v1/reports/planning/BASELINE_AUDIT.md)。当前对话来源为用户粘贴的执行合同，历史同步 PARTIAL。
+
+### Stage 02 交接更新
+
+工程审查入口为[交接报告](v1/reports/planning/STAGE02_HANDOFF.md)和[问题哈希](shared/PLANNING_PROBLEMS.md)。主体规划提交 1e66cb7，方案 B、FMA 精度、存储、Linux 与优化均未批准。下游须先复核实际用户指令和仓库状态。核心约束为冻结前证据优先、单一核心、同一国赛配置和独立消融。旧记录所述 WSL 等待重启已由本次重启后检测更新为运行包缺失。未获得外部完整聊天或已切换模型的可验证信息。
