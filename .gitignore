@@ -1,0 +1,14 @@
+/AX7020/
+/v1/env/.local/
+/v1/artifacts/environment/*
+/v1/third_party/
+__pycache__/
+*.py[cod]
+*.jou
+*.log
+*.vcd
+*.fst
+*.dcp
+*.bit
+*.elf
+*.bin

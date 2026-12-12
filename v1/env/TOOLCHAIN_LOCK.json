@@ -1,0 +1,74 @@
+{
+  "platform": "windows-x86_64",
+  "python": "3.10.11",
+  "powershell": "7.6.9",
+  "git": "2.55.0.windows.5",
+  "vivado": "2025.2 SW Build 6299465",
+  "msys2": {
+    "url": "https://repo.msys2.org/distrib/x86_64/msys2-base-x86_64-20261120.tar.zst",
+    "sha256": "adde59fcb53760bd0fd2aa3c3e8da516f03159b771dc62b77c340e4ac187fcdd",
+    "package_lock": "msys2-packages.lock",
+    "packages": [
+      "gcc",
+      "make",
+      "bison",
+      "flex",
+      "patch",
+      "diffutils",
+      "dtc",
+      "mingw-w64-ucrt-x86_64-gcc",
+      "mingw-w64-ucrt-x86_64-verilator",
+      "mingw-w64-ucrt-x86_64-cmake",
+      "mingw-w64-ucrt-x86_64-ninja",
+      "mingw-w64-ucrt-x86_64-iverilog",
+      "mingw-w64-ucrt-x86_64-yosys",
+      "mingw-w64-ucrt-x86_64-z3"
+    ]
+  },
+  "xpack": {
+    "url": "https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download/v15.2.0-1/xpack-riscv-none-elf-gcc-15.2.0-1-win32-x64.zip",
+    "sha256": "85ef714dacd273b1dadf4af4892774520ac01915bfa6da816a56e7e41591e09e",
+    "gcc": "15.2.0"
+  },
+  "git_sources": [
+    {
+      "path": "berkeley-softfloat-3",
+      "url": "https://github.com/ucb-bar/berkeley-softfloat-3.git",
+      "commit": "7ba7965422693f5f45b41378481f25916673d3b1"
+    },
+    {
+      "path": "berkeley-testfloat-3",
+      "url": "https://github.com/ucb-bar/berkeley-testfloat-3.git",
+      "commit": "a9c849f1b0eb0264b626d9686ffae167d996e3be"
+    },
+    {
+      "path": "rtthread-nano",
+      "url": "https://github.com/RT-Thread/rtthread-nano.git",
+      "commit": "9177e3e2f61794205565b2c53b0cb4ed2abcc43b"
+    },
+    {
+      "path": "coremark-pro",
+      "url": "https://github.com/eembc/coremark-pro.git",
+      "commit": "edeac7e2e11e601d91728e346c19abe3b68f1cbf"
+    },
+    {
+      "path": "riscv-arch-test",
+      "url": "https://github.com/riscv/riscv-arch-test.git",
+      "commit": "0c9b3c90f4b0e0bd4c9c86bfb86422cdb3779fa2"
+    },
+    {
+      "path": "riscv-tests",
+      "url": "https://github.com/riscv-software-src/riscv-tests.git",
+      "commit": "61d7d4863db26c864aeeb84c8381b614b762085e"
+    },
+    {
+      "path": "spike-src",
+      "url": "https://github.com/riscv-software-src/riscv-isa-sim.git",
+      "commit": "6e069e9faefe19a68502cc884e8414513fbd0a98"
+    }
+  ],
+  "submodule_commits": {
+    "spike-src/berkeley-softfloat-3": "afdc157e71f0d97508301ac0965defead49c679b",
+    "riscv-tests/env": "6de71edb142be36319e380ce782c3d1830c65d68"
+  }
+}

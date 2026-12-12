@@ -1,0 +1,502 @@
+diff --git a/fesvr/dtm.h b/fesvr/dtm.h
+index c3f3ae7..95ae0c3 100644
+--- a/fesvr/dtm.h
++++ b/fesvr/dtm.h
+@@ -62,9 +62,9 @@ class dtm_t : public htif_t
+   }
+ 
+  protected:
+-  void read_chunk(addr_t taddr, size_t len, void* dst) override;
+-  void write_chunk(addr_t taddr, size_t len, const void* src) override;
+-  void clear_chunk(addr_t taddr, size_t len) override;
++  void read_chunk(spike_addr_t taddr, size_t len, void* dst) override;
++  void write_chunk(spike_addr_t taddr, size_t len, const void* src) override;
++  void clear_chunk(spike_addr_t taddr, size_t len) override;
+   size_t chunk_align() override;
+   size_t chunk_max_size() override;
+   void reset() override;
+diff --git a/fesvr/htif.cc b/fesvr/htif.cc
+index 9419905..abcaa4c 100644
+--- a/fesvr/htif.cc
++++ b/fesvr/htif.cc
+@@ -160,7 +160,7 @@ std::map<std::string, uint64_t> htif_t::load_payload(const std::string& payload,
+    public:
+     preload_aware_memif_t(htif_t* htif) : memif_t(htif), htif(htif) {}
+ 
+-    void write(addr_t taddr, size_t len, const void* src) override
++    void write(spike_addr_t taddr, size_t len, const void* src) override
+     {
+       if (!htif->is_address_preloaded(taddr, len))
+         memif_t::write(taddr, len, src);
+@@ -183,8 +183,8 @@ void htif_t::load_symbols(std::map<std::string, uint64_t>& symbols)
+   class nop_memif_t : public memif_t {
+    public:
+     nop_memif_t(htif_t* htif) : memif_t(htif) {}
+-    void read(addr_t UNUSED addr, size_t UNUSED len, void UNUSED *bytes) override {}
+-    void write(addr_t UNUSED taddr, size_t UNUSED len, const void UNUSED *src) override {}
++    void read(spike_addr_t UNUSED addr, size_t UNUSED len, void UNUSED *bytes) override {}
++    void write(spike_addr_t UNUSED taddr, size_t UNUSED len, const void UNUSED *src) override {}
+   } nop_memif(this);
+ 
+   reg_t nop_entry;
+@@ -260,14 +260,14 @@ void htif_t::stop()
+     sigs << std::setfill('0') << std::hex;
+ 
+     std::vector<uint8_t> buf(line_size);
+-    for (addr_t i = 0; i < sig_len; i += line_size)
++    for (spike_addr_t i = 0; i < sig_len; i += line_size)
+     {
+       try {
+-        mem.read(sig_addr + i, std::min<addr_t>(line_size, sig_len - i), buf.data());
++        mem.read(sig_addr + i, std::min<spike_addr_t>(line_size, sig_len - i), buf.data());
+       } catch (mem_trap_t& t) {
+         bad_address("reading the signature", t.get_tval());
+       }
+-      for (addr_t j = line_size; j > 0; j--)
++      for (spike_addr_t j = line_size; j > 0; j--)
+           if (i+j <= sig_len)
+             sigs << std::setw(2) << (uint16_t)buf[j-1];
+           else
+@@ -281,7 +281,7 @@ void htif_t::stop()
+   stopped = true;
+ }
+ 
+-void htif_t::clear_chunk(addr_t taddr, size_t len)
++void htif_t::clear_chunk(spike_addr_t taddr, size_t len)
+ {
+   std::vector<uint8_t> zeros(chunk_max_size(), 0);
+ 
+diff --git a/fesvr/htif.h b/fesvr/htif.h
+index 072b76e..7c2b5cc 100644
+--- a/fesvr/htif.h
++++ b/fesvr/htif.h
+@@ -49,15 +49,15 @@ class htif_t : public chunked_memif_t
+     return endianness == endianness_big? target_endian<T>::to_be(n) : target_endian<T>::to_le(n);
+   }
+ 
+-  addr_t get_tohost_addr() { return tohost_addr; }
+-  addr_t get_fromhost_addr() { return fromhost_addr; }
++  spike_addr_t get_tohost_addr() { return tohost_addr; }
++  spike_addr_t get_fromhost_addr() { return fromhost_addr; }
+ 
+  protected:
+   virtual void reset() = 0;
+ 
+-  void read_chunk(addr_t taddr, size_t len, void* dst) override = 0;
+-  void write_chunk(addr_t taddr, size_t len, const void* src) override = 0;
+-  void clear_chunk(addr_t taddr, size_t len) override;
++  void read_chunk(spike_addr_t taddr, size_t len, void* dst) override = 0;
++  void write_chunk(spike_addr_t taddr, size_t len, const void* src) override = 0;
++  void clear_chunk(spike_addr_t taddr, size_t len) override;
+ 
+   size_t chunk_align() override = 0;
+   size_t chunk_max_size() override = 0;
+@@ -75,7 +75,7 @@ class htif_t : public chunked_memif_t
+ 
+   // indicates that the initial program load can skip writing this address
+   // range to memory, because it has already been loaded through a sideband
+-  virtual bool is_address_preloaded(addr_t, size_t) { return false; }
++  virtual bool is_address_preloaded(spike_addr_t, size_t) { return false; }
+ 
+   // Given an address, return symbol from addr2symbol map
+   const char* get_symbol(uint64_t addr);
+@@ -97,10 +97,10 @@ class htif_t : public chunked_memif_t
+   std::vector<std::string> targs;
+   std::string sig_file;
+   unsigned int line_size;
+-  addr_t sig_addr; // torture
+-  addr_t sig_len; // torture
+-  addr_t tohost_addr;
+-  addr_t fromhost_addr;
++  spike_addr_t sig_addr; // torture
++  spike_addr_t sig_len; // torture
++  spike_addr_t tohost_addr;
++  spike_addr_t fromhost_addr;
+   // Set to a value by htif_exit() when the simulation should exit.
+   std::optional<int> exitcode;
+   bool stopped;
+diff --git a/fesvr/htif_hexwriter.cc b/fesvr/htif_hexwriter.cc
+index 3d51209..3bf5bef 100644
+--- a/fesvr/htif_hexwriter.cc
++++ b/fesvr/htif_hexwriter.cc
+@@ -11,7 +11,7 @@ htif_hexwriter_t::htif_hexwriter_t(size_t b, size_t w, size_t d)
+ {
+ }
+ 
+-static void check_range(addr_t base, size_t size, addr_t taddr, size_t len)
++static void check_range(spike_addr_t base, size_t size, spike_addr_t taddr, size_t len)
+ {
+   if (taddr < base || taddr - base >= size || len > size - (taddr - base)) {
+     std::ostringstream s;
+@@ -21,7 +21,7 @@ static void check_range(addr_t base, size_t size, addr_t taddr, size_t len)
+   }
+ }
+ 
+-void htif_hexwriter_t::read_chunk(addr_t taddr, size_t len, void* vdst)
++void htif_hexwriter_t::read_chunk(spike_addr_t taddr, size_t len, void* vdst)
+ {
+   check_range(base, width*depth, taddr, len);
+   taddr -= base;
+@@ -43,7 +43,7 @@ void htif_hexwriter_t::read_chunk(addr_t taddr, size_t len, void* vdst)
+   }
+ }
+ 
+-void htif_hexwriter_t::write_chunk(addr_t taddr, size_t len, const void* vsrc)
++void htif_hexwriter_t::write_chunk(spike_addr_t taddr, size_t len, const void* vsrc)
+ {
+   check_range(base, width*depth, taddr, len);
+   taddr -= base;
+@@ -70,7 +70,7 @@ std::ostream& operator<< (std::ostream& o, const htif_hexwriter_t& h)
+ 
+   for(size_t addr = 0; addr < h.depth; addr++)
+   {
+-    std::map<addr_t,std::vector<char> >::const_iterator i = h.mem.find(addr);
++    std::map<spike_addr_t,std::vector<char> >::const_iterator i = h.mem.find(addr);
+     if(i == h.mem.end())
+       for(size_t j = 0; j < h.width; j++)
+         o << "00";
+diff --git a/fesvr/htif_hexwriter.h b/fesvr/htif_hexwriter.h
+index 9f86614..4e8a349 100644
+--- a/fesvr/htif_hexwriter.h
++++ b/fesvr/htif_hexwriter.h
+@@ -17,11 +17,11 @@ protected:
+   size_t base;
+   size_t width;
+   size_t depth;
+-  std::map<addr_t,std::vector<char> > mem;
++  std::map<spike_addr_t,std::vector<char> > mem;
+ 
+-  void read_chunk(addr_t taddr, size_t len, void* dst) override;
+-  void write_chunk(addr_t taddr, size_t len, const void* src) override;
+-  void clear_chunk(addr_t, size_t) override {}
++  void read_chunk(spike_addr_t taddr, size_t len, void* dst) override;
++  void write_chunk(spike_addr_t taddr, size_t len, const void* src) override;
++  void clear_chunk(spike_addr_t, size_t) override {}
+ 
+   size_t chunk_max_size() override { return width; }
+   size_t chunk_align() override { return width; }
+diff --git a/fesvr/memif.cc b/fesvr/memif.cc
+index 118722a..7bb5cdb 100644
+--- a/fesvr/memif.cc
++++ b/fesvr/memif.cc
+@@ -6,7 +6,7 @@
+ #include <stdexcept>
+ #include "memif.h"
+ 
+-void memif_t::read(addr_t addr, size_t len, void* bytes)
++void memif_t::read(spike_addr_t addr, size_t len, void* bytes)
+ {
+   size_t align = cmemif->chunk_align();
+   if (len && (addr & (align-1)))
+@@ -40,7 +40,7 @@ void memif_t::read(addr_t addr, size_t len, void* bytes)
+     cmemif->read_chunk(addr + pos, std::min(max_chunk, len - pos), (char*)bytes + pos);
+ }
+ 
+-void memif_t::write(addr_t addr, size_t len, const void* bytes)
++void memif_t::write(spike_addr_t addr, size_t len, const void* bytes)
+ {
+   size_t align = cmemif->chunk_align();
+   if (len && (addr & (align-1)))
+@@ -95,90 +95,90 @@ void memif_t::write(addr_t addr, size_t len, const void* bytes)
+     throw std::runtime_error("misaligned address"); \
+   this->write(addr, sizeof(val), &val)
+ 
+-target_endian<uint8_t> memif_t::read_uint8(addr_t addr)
++target_endian<uint8_t> memif_t::read_uint8(spike_addr_t addr)
+ {
+   target_endian<uint8_t> val;
+   MEMIF_READ_FUNC;
+ }
+ 
+-target_endian<int8_t> memif_t::read_int8(addr_t addr)
++target_endian<int8_t> memif_t::read_int8(spike_addr_t addr)
+ {
+   target_endian<int8_t> val;
+   MEMIF_READ_FUNC;
+ }
+ 
+-void memif_t::write_uint8(addr_t addr, target_endian<uint8_t> val)
++void memif_t::write_uint8(spike_addr_t addr, target_endian<uint8_t> val)
+ {
+   MEMIF_WRITE_FUNC;
+ }
+ 
+-void memif_t::write_int8(addr_t addr, target_endian<int8_t> val)
++void memif_t::write_int8(spike_addr_t addr, target_endian<int8_t> val)
+ {
+   MEMIF_WRITE_FUNC;
+ }
+ 
+-target_endian<uint16_t> memif_t::read_uint16(addr_t addr)
++target_endian<uint16_t> memif_t::read_uint16(spike_addr_t addr)
+ {
+   target_endian<uint16_t> val;
+   MEMIF_READ_FUNC;
+ }
+ 
+-target_endian<int16_t> memif_t::read_int16(addr_t addr)
++target_endian<int16_t> memif_t::read_int16(spike_addr_t addr)
+ {
+   target_endian<int16_t> val;
+   MEMIF_READ_FUNC;
+ }
+ 
+-void memif_t::write_uint16(addr_t addr, target_endian<uint16_t> val)
++void memif_t::write_uint16(spike_addr_t addr, target_endian<uint16_t> val)
+ {
+   MEMIF_WRITE_FUNC;
+ }
+ 
+-void memif_t::write_int16(addr_t addr, target_endian<int16_t> val)
++void memif_t::write_int16(spike_addr_t addr, target_endian<int16_t> val)
+ {
+   MEMIF_WRITE_FUNC;
+ }
+ 
+-target_endian<uint32_t> memif_t::read_uint32(addr_t addr)
++target_endian<uint32_t> memif_t::read_uint32(spike_addr_t addr)
+ {
+   target_endian<uint32_t> val;
+   MEMIF_READ_FUNC;
+ }
+ 
+-target_endian<int32_t> memif_t::read_int32(addr_t addr)
++target_endian<int32_t> memif_t::read_int32(spike_addr_t addr)
+ {
+   target_endian<int32_t> val;
+   MEMIF_READ_FUNC;
+ }
+ 
+-void memif_t::write_uint32(addr_t addr, target_endian<uint32_t> val)
++void memif_t::write_uint32(spike_addr_t addr, target_endian<uint32_t> val)
+ {
+   MEMIF_WRITE_FUNC;
+ }
+ 
+-void memif_t::write_int32(addr_t addr, target_endian<int32_t> val)
++void memif_t::write_int32(spike_addr_t addr, target_endian<int32_t> val)
+ {
+   MEMIF_WRITE_FUNC;
+ }
+ 
+-target_endian<uint64_t> memif_t::read_uint64(addr_t addr)
++target_endian<uint64_t> memif_t::read_uint64(spike_addr_t addr)
+ {
+   target_endian<uint64_t> val;
+   MEMIF_READ_FUNC;
+ }
+ 
+-target_endian<int64_t> memif_t::read_int64(addr_t addr)
++target_endian<int64_t> memif_t::read_int64(spike_addr_t addr)
+ {
+   target_endian<int64_t> val;
+   MEMIF_READ_FUNC;
+ }
+ 
+-void memif_t::write_uint64(addr_t addr, target_endian<uint64_t> val)
++void memif_t::write_uint64(spike_addr_t addr, target_endian<uint64_t> val)
+ {
+   MEMIF_WRITE_FUNC;
+ }
+ 
+-void memif_t::write_int64(addr_t addr, target_endian<int64_t> val)
++void memif_t::write_int64(spike_addr_t addr, target_endian<int64_t> val)
+ {
+   MEMIF_WRITE_FUNC;
+ }
+diff --git a/fesvr/memif.h b/fesvr/memif.h
+index ebed3d7..6da70fe 100644
+--- a/fesvr/memif.h
++++ b/fesvr/memif.h
+@@ -11,14 +11,14 @@
+ 
+ typedef uint64_t reg_t;
+ typedef int64_t sreg_t;
+-typedef reg_t addr_t;
++typedef reg_t spike_addr_t;
+ 
+ class chunked_memif_t
+ {
+ public:
+-  virtual void read_chunk(addr_t taddr, size_t len, void* dst) = 0;
+-  virtual void write_chunk(addr_t taddr, size_t len, const void* src) = 0;
+-  virtual void clear_chunk(addr_t taddr, size_t len) = 0;
++  virtual void read_chunk(spike_addr_t taddr, size_t len, void* dst) = 0;
++  virtual void write_chunk(spike_addr_t taddr, size_t len, const void* src) = 0;
++  virtual void clear_chunk(spike_addr_t taddr, size_t len) = 0;
+ 
+   virtual size_t chunk_align() = 0;
+   virtual size_t chunk_max_size() = 0;
+@@ -37,32 +37,32 @@ public:
+   virtual ~memif_t(){}
+ 
+   // read and write byte arrays
+-  virtual void read(addr_t addr, size_t len, void* bytes);
+-  virtual void write(addr_t addr, size_t len, const void* bytes);
++  virtual void read(spike_addr_t addr, size_t len, void* bytes);
++  virtual void write(spike_addr_t addr, size_t len, const void* bytes);
+ 
+   // read and write 8-bit words
+-  virtual target_endian<uint8_t> read_uint8(addr_t addr);
+-  virtual target_endian<int8_t> read_int8(addr_t addr);
+-  virtual void write_uint8(addr_t addr, target_endian<uint8_t> val);
+-  virtual void write_int8(addr_t addr, target_endian<int8_t> val);
++  virtual target_endian<uint8_t> read_uint8(spike_addr_t addr);
++  virtual target_endian<int8_t> read_int8(spike_addr_t addr);
++  virtual void write_uint8(spike_addr_t addr, target_endian<uint8_t> val);
++  virtual void write_int8(spike_addr_t addr, target_endian<int8_t> val);
+ 
+   // read and write 16-bit words
+-  virtual target_endian<uint16_t> read_uint16(addr_t addr);
+-  virtual target_endian<int16_t> read_int16(addr_t addr);
+-  virtual void write_uint16(addr_t addr, target_endian<uint16_t> val);
+-  virtual void write_int16(addr_t addr, target_endian<int16_t> val);
++  virtual target_endian<uint16_t> read_uint16(spike_addr_t addr);
++  virtual target_endian<int16_t> read_int16(spike_addr_t addr);
++  virtual void write_uint16(spike_addr_t addr, target_endian<uint16_t> val);
++  virtual void write_int16(spike_addr_t addr, target_endian<int16_t> val);
+ 
+   // read and write 32-bit words
+-  virtual target_endian<uint32_t> read_uint32(addr_t addr);
+-  virtual target_endian<int32_t> read_int32(addr_t addr);
+-  virtual void write_uint32(addr_t addr, target_endian<uint32_t> val);
+-  virtual void write_int32(addr_t addr, target_endian<int32_t> val);
++  virtual target_endian<uint32_t> read_uint32(spike_addr_t addr);
++  virtual target_endian<int32_t> read_int32(spike_addr_t addr);
++  virtual void write_uint32(spike_addr_t addr, target_endian<uint32_t> val);
++  virtual void write_int32(spike_addr_t addr, target_endian<int32_t> val);
+ 
+   // read and write 64-bit words
+-  virtual target_endian<uint64_t> read_uint64(addr_t addr);
+-  virtual target_endian<int64_t> read_int64(addr_t addr);
+-  virtual void write_uint64(addr_t addr, target_endian<uint64_t> val);
+-  virtual void write_int64(addr_t addr, target_endian<int64_t> val);
++  virtual target_endian<uint64_t> read_uint64(spike_addr_t addr);
++  virtual target_endian<int64_t> read_int64(spike_addr_t addr);
++  virtual void write_uint64(spike_addr_t addr, target_endian<uint64_t> val);
++  virtual void write_int64(spike_addr_t addr, target_endian<int64_t> val);
+ 
+   // endianness
+   virtual endianness_t get_target_endianness() const {
+diff --git a/fesvr/syscall.h b/fesvr/syscall.h
+index 34c1669..a114ee1 100644
+--- a/fesvr/syscall.h
++++ b/fesvr/syscall.h
+@@ -42,7 +42,7 @@ class syscall_t : public device_t
+   std::vector<reg_t> fds_index;
+ 
+   void handle_syscall(command_t cmd);
+-  void dispatch(addr_t mm);
++  void dispatch(spike_addr_t mm);
+ 
+   std::string chroot;
+   std::string do_chroot(const char* fn);
+diff --git a/fesvr/tsi.cc b/fesvr/tsi.cc
+index 5ccafc4..302c65e 100644
+--- a/fesvr/tsi.cc
++++ b/fesvr/tsi.cc
+@@ -33,7 +33,7 @@ void tsi_t::reset()
+   write_chunk(MSIP_BASE, sizeof(uint32_t), &one);
+ }
+ 
+-void tsi_t::push_addr(addr_t addr)
++void tsi_t::push_addr(spike_addr_t addr)
+ {
+   for (int i = 0; i < SAI_ADDR_CHUNKS; i++) {
+     in_data.push_back(addr & 0xffffffff);
+@@ -41,7 +41,7 @@ void tsi_t::push_addr(addr_t addr)
+   }
+ }
+ 
+-void tsi_t::push_len(addr_t len)
++void tsi_t::push_len(spike_addr_t len)
+ {
+   for (int i = 0; i < SAI_LEN_CHUNKS; i++) {
+     in_data.push_back(len & 0xffffffff);
+@@ -49,7 +49,7 @@ void tsi_t::push_len(addr_t len)
+   }
+ }
+ 
+-void tsi_t::read_chunk(addr_t taddr, size_t nbytes, void* dst)
++void tsi_t::read_chunk(spike_addr_t taddr, size_t nbytes, void* dst)
+ {
+   uint32_t *result = static_cast<uint32_t*>(dst);
+   size_t len = nbytes / sizeof(uint32_t);
+@@ -66,7 +66,7 @@ void tsi_t::read_chunk(addr_t taddr, size_t nbytes, void* dst)
+   }
+ }
+ 
+-void tsi_t::write_chunk(addr_t taddr, size_t nbytes, const void* src)
++void tsi_t::write_chunk(spike_addr_t taddr, size_t nbytes, const void* src)
+ {
+   const uint32_t *src_data = static_cast<const uint32_t*>(src);
+   size_t len = nbytes / sizeof(uint32_t);
+diff --git a/fesvr/tsi.h b/fesvr/tsi.h
+index 2b09d2f..66396bf 100644
+--- a/fesvr/tsi.h
++++ b/fesvr/tsi.h
+@@ -33,14 +33,14 @@ class tsi_t : public htif_t
+ 
+  protected:
+   void reset() override;
+-  void read_chunk(addr_t taddr, size_t nbytes, void* dst) override;
+-  void write_chunk(addr_t taddr, size_t nbytes, const void* src) override;
++  void read_chunk(spike_addr_t taddr, size_t nbytes, void* dst) override;
++  void write_chunk(spike_addr_t taddr, size_t nbytes, const void* src) override;
+   void switch_to_target();
+ 
+   size_t chunk_align() override { return 4; }
+   size_t chunk_max_size() override { return 1024; }
+ 
+-  int get_ipi_addrs(addr_t *addrs);
++  int get_ipi_addrs(spike_addr_t *addrs);
+ 
+  private:
+   context_t host;
+@@ -48,8 +48,8 @@ class tsi_t : public htif_t
+   std::deque<uint32_t> in_data;
+   std::deque<uint32_t> out_data;
+ 
+-  void push_addr(addr_t addr);
+-  void push_len(addr_t len);
++  void push_addr(spike_addr_t addr);
++  void push_len(spike_addr_t len);
+ 
+   static void host_thread(void *tsi);
+ };
+diff --git a/riscv/sim.cc b/riscv/sim.cc
+index 8f91141..2886b07 100644
+--- a/riscv/sim.cc
++++ b/riscv/sim.cc
+@@ -588,14 +588,14 @@ void sim_t::idle()
+   }
+ }
+ 
+-void sim_t::read_chunk(addr_t taddr, size_t len, void* dst)
++void sim_t::read_chunk(spike_addr_t taddr, size_t len, void* dst)
+ {
+   assert(len == 8);
+   auto data = debug_mmu->to_target(debug_mmu->load<uint64_t>(taddr));
+   memcpy(dst, &data, sizeof data);
+ }
+ 
+-void sim_t::write_chunk(addr_t taddr, size_t len, const void* src)
++void sim_t::write_chunk(spike_addr_t taddr, size_t len, const void* src)
+ {
+   assert(len == 8);
+   target_endian<uint64_t> data;
+diff --git a/riscv/sim.h b/riscv/sim.h
+index c804612..e53b739 100644
+--- a/riscv/sim.h
++++ b/riscv/sim.h
+@@ -168,8 +168,8 @@ private:
+   // htif
+   void reset() override;
+   void idle() override;
+-  void read_chunk(addr_t taddr, size_t len, void* dst) override;
+-  void write_chunk(addr_t taddr, size_t len, const void* src) override;
++  void read_chunk(spike_addr_t taddr, size_t len, void* dst) override;
++  void write_chunk(spike_addr_t taddr, size_t len, const void* src) override;
+   size_t chunk_align() override { return 8; }
+   size_t chunk_max_size() override { return 8; }
+   endianness_t get_target_endianness() const override;
