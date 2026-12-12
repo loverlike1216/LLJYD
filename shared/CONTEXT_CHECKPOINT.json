@@ -3,11 +3,11 @@
   "project_name": "LLJYD",
   "repository": "https://github.com/loverlike1216/LLJYD.git",
   "workspace_path": "E:\\Codex_project\\JYD",
-  "branch": "stage02/technical-planning",
-  "base_commit": "6b1ae90981f220f2da13f81524342e9effc284df",
+  "branch": "codex/stage03-feasibility",
+  "base_commit": "c278e4abc61c4db3797768c2866b70327610d5c4",
   "active_version": "v1",
-  "current_stage": "Stage 02 / TECHNICAL_PLANNING",
-  "route_status": "PENDING_POC",
+  "current_stage": "Stage 03 / FEASIBILITY",
+  "route_status": "REVISE_NO_FREEZE",
   "open_ai_problems": [
     "P-20261212-001",
     "P-20261212-002",
@@ -19,59 +19,92 @@
     "P-20261212-008",
     "P-20261212-009",
     "P-20261212-010",
-    "P-20261212-011"
+    "P-20261212-011",
+    "P-20261212-012"
   ],
   "critical_issues": [],
-  "checkpoint_id": "CP-20261212-002",
+  "status": "VALID",
+  "default_branch": "main",
+  "stage01_pull_request": "https://github.com/loverlike1216/LLJYD/pull/1",
+  "stage01_merged": true,
+  "latest_context_checkpoint": "CP-20261212-003",
+  "checkpoint_commit": "33c4fc9660b3b7c10fe5e82e7295681a22b35333",
+  "checkpoint_status": "VALID",
+  "stage_outcome": "REVISE",
+  "chat_source_name": null,
+  "feature_slug": "stage03-feasibility",
+  "feature_path": "v1/experiments/stage03",
+  "worktree_mode": "existing-version-work",
+  "scope": "Eight independent experiments, no Stage 04",
+  "merge_target": "stage02/technical-planning",
+  "boundary_check": "PASS",
+  "blocking_issues": [
+    "200 MHz setup and hold violations",
+    "Integrated precision, cancellation, PTW and system verification incomplete",
+    "Official hardware and software execution missing",
+    "User approval required for subsequent work"
+  ],
+  "next_action": "STOPPED_AFTER_STAGE03. Review P-20261212-012. No Stage 04.",
+  "stage02_pull_request": "https://github.com/loverlike1216/LLJYD/pull/2",
+  "stage02_pr_at_handoff": "OPEN_DRAFT",
+  "stage02_handoff_commit": "775236c9d10825fbbed8e36a01819f94bf15ea87",
+  "stage03_pull_request": "https://github.com/loverlike1216/LLJYD/pull/3",
+  "stage03_pr_at_handoff": "OPEN_DRAFT",
+  "stage04_authorized": false,
+  "checkpoint_id": "CP-20261212-003",
+  "head_commit": "33c4fc9660b3b7c10fe5e82e7295681a22b35333",
+  "quality_gate": "REVISE",
   "version_status": "ACTIVE",
-  "checkpoint_reason": "Technical planning handoff before user approval",
-  "head_commit": "1e66cb771f4aba9af9d14cba52a7f8491e3d4f6b",
-  "quality_gate": "ACCEPT WITH LIMITATIONS",
-  "architecture_ref": "v1/docs/planning/SYSTEM_ARCHITECTURE.md",
+  "created_at": "2026-12-12T18:49:23.8489741+08:00",
+  "checkpoint_reason": "Stage 03 handoff",
+  "architecture_ref": "v1/reports/stage03/REVALIDATE_DECISION.md",
   "completed": [
-    "Reconciled PR #1 merge and Stage 01 evidence",
-    "Rechecked public requirements and tool limitations",
-    "Repeated isolated SP build and static ELF analysis",
-    "Proposed architecture, verification matrix, risks, experiments and review packet"
+    "Eight independent RTL experiments",
+    "Dual-strategy routed OOC checks",
+    "Three seeds, cross-checks and software build audit"
   ],
   "next_actions": [
-    "Stop at Stage 02. Await user review and explicit Stage 03 authorization.",
-    "Review problems 003-011 against evidence before freezing anything"
+    "STOPPED_AFTER_STAGE03. Review P-20261212-012. No Stage 04."
   ],
   "active_decisions": [
-    "shared/DECISIONS.md"
+    "D02-02",
+    "D02-03",
+    "D03-01",
+    "D03-02"
   ],
   "blockers": [
-    "User approval required before Stage 03",
-    "Target hardware, official workbench and Linux spec missing",
-    "WSL runtime and ACT4/Sail pending",
-    "Benchmark precision and runtime validation pending"
-  ],
-  "latest_validation": [
-    "v1/reports/planning/WORKLOAD_STATIC.json",
-    "v1/reports/planning/BOUNDS.json",
-    "v1/scripts/planning/check.py"
+    "200 MHz setup and hold violations",
+    "Integrated precision, cancellation, PTW and system verification incomplete",
+    "Official hardware and software execution missing",
+    "User approval required for subsequent work"
   ],
   "known_limitations": [
-    "No DUT, timing result, official FPGA profile or Linux proof",
-    "No independent Stage 02 sign-off"
+    "OOC surrogate only",
+    "No integrated DUT or hardware execution",
+    "No Stage 04 authorization"
   ],
   "do_not_change": [
-    "Original AX7020 materials and local user files",
-    "Stage 01 test evidence and software inputs",
-    "Version and stage without user approval"
+    "v1",
+    "User assets",
+    "No merge",
+    "No relaxed thresholds"
   ],
   "invariants": [
-    "One maintained core",
-    "National CPU, IP and configuration identical across images",
-    "No public redistribution of restricted materials"
+    "National profile single core",
+    "Original workloads",
+    "Exact results",
+    "B first and all fallbacks"
+  ],
+  "latest_validation": [
+    "163274034 checked responses",
+    "31,747,632 TestFloat vectors",
+    "32 physical variants x 2 strategies",
+    "1211 local hash checks"
   ],
   "evidence_refs": [
-    "v1/reports/planning/BASELINE_AUDIT.md",
-    "v1/reports/planning/WORKLOAD_ANALYSIS.md",
-    "shared/PLANNING_PROBLEMS.md"
+    "v1/reports/stage03/SIMULATION_REPORT.md",
+    "v1/reports/stage03/SUMMARY.csv",
+    "v1/reports/stage03/EXTRA_HASHES.csv"
   ],
-  "resume_from": "v1/reports/planning/STAGE02_HANDOFF.md",
-  "created_at": "2026-12-12",
-  "status": "VALID"
+  "resume_from": "v1/reports/stage03/STAGE03_HANDOFF.md"
 }

@@ -1,5 +1,5 @@
-# LLJYD v1 · Stage 03
+# 当前执行位置 · v1 Stage 03 已停止
 
-- Stage 02 规划已经用户批准。按[合同](../v1/docs/planning/STAGE03_POC_PLAN.md)比较 B 与受控 A′，不放宽失败门槛。
-- 当前任务是复核八个独立原型的数值、控制、性能、时序和软件证据。原始产物仅存 v1/artifacts/stage03。读取[用户指令](../AI-interaction-memory/codex/stage03.md)、[决策](DECISIONS.md)和[上一阶段问题](PLANNING_PROBLEMS.md)。
-- 核对所有失败与回退、保存交接后停止。未授权 Stage 04、上板、Linux 启动、正式架构冻结或合并。
+本轮完成八项独立实验、双策略实现、计量和复审。门禁 REVISE。先查看 [交接](../v1/reports/stage03/STAGE03_HANDOFF.md) 和 [P-012](../AI-problem/problem/P-20261212-012__stage03-gate.md)。等待用户裁决，不自动实施下一轮。
+
+如获后续 Stage 03 修订授权，优先复测浮点级间边界、近旁路和除法控制，再验证真实 FU 迟返与回绕、内存及权限、平台时序与软件。维持 B 实验优先、A′ 阻塞基线、全部失败回退和原验收阈值。Stage 04、v2、正式板级、Linux 启动、硬件连接及主线合并均未授权。

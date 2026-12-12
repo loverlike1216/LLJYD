@@ -17,3 +17,7 @@
 ## D03-01 · 2026-12-12 · 用户授权
 
 用户批准了 Stage 02 规划和八项验证。对应 v1 [P-20261212-003 至 011 原问题摘要](PLANNING_PROBLEMS.md)，来源为[用户原文](../AI-interaction-memory/codex/stage03.md)。B 优先验证，A′ 同深度阻塞对照，所有失败回退条件保留。批准范围止于 Stage 03 实验、复核及交接。技术提案需依据实验重新审查，当前尚无正式冻结。没有外部 ChatGPT 决策回传。
+
+## D03-02 · 2026-12-12 · 实验复核
+
+v1，来源为 Codex 对证据提交 33c4fc9 的[工程判断](../v1/reports/stage03/REVALIDATE_DECISION.md)。REVISE。不得据此冻结正式架构。保留 B 优先、A′、A 和其他回退。IN-01/02 暂不纳入默认。原始 003–011 仍按[问题索引](PLANNING_PROBLEMS.md)追溯。新增 [P-20261212-012](../AI-problem/problem/P-20261212-012__stage03-gate.md) 为 OPEN，UTF-8 LF SHA256 为 2f391c57229ec1a193cc64811bdceb289caa1d9352b643442324ade6d66b5617。没有伪造 ChatGPT 正式决策。

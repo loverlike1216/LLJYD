@@ -29,3 +29,7 @@
 ## 2026-12-12 · Stage 03 授权
 
 用户批准 Stage 02 技术路线规划，B 优先实验，保留 A′ 阻塞基线和全部判退条件。按 [8 项合同](v1/docs/planning/STAGE03_POC_PLAN.md)执行，使用分支 codex/stage03-feasibility，基点 c278e4a，源码仅在 v1/experiments/stage03，输出隔离在 v1/artifacts/stage03。Stage 02 的等待启动记录已被本轮指令取代。没有正式架构冻结、Stage 04、上板或合并授权。
+
+### Stage 03 复核与停止
+
+2026-12-12，基于用户的继续指令完成原型实验，证据提交 33c4fc9，恢复入口为[交接](v1/reports/stage03/STAGE03_HANDOFF.md)、[检查点](shared/CONTEXT_CHECKPOINT.md)、[P-012](AI-problem/problem/P-20261212-012__stage03-gate.md)。四槽 B 有局部相对收益，核心时序失败，A′ 也未通过首关。保留所有回退条件。缓存数组推断和 CDC 命令隔离的修复不代表正式系统合格。REVISE，停止。后续开发、合并和 Stage 04 均需新授权。交互记录仍为 PARTIAL。

@@ -1,31 +1,31 @@
 ---
-checkpoint_id: CP-20261212-002
+checkpoint_id: CP-20261212-003
 project_id: LLJYD
 project_name: LLJYD
 repository: https://github.com/loverlike1216/LLJYD.git
-branch: stage02/technical-planning
-base_commit: 6b1ae90981f220f2da13f81524342e9effc284df
-head_commit: 1e66cb771f4aba9af9d14cba52a7f8491e3d4f6b
+branch: codex/stage03-feasibility
+base_commit: c278e4abc61c4db3797768c2866b70327610d5c4
+head_commit: 33c4fc9660b3b7c10fe5e82e7295681a22b35333
 active_version: v1
 version_status: ACTIVE
-current_stage: Stage 02 / TECHNICAL_PLANNING
-checkpoint_reason: Stage 02 planning handoff
+current_stage: Stage 03 / FEASIBILITY
+checkpoint_reason: Stage 03 experiment and handoff boundary
 created_at: 2026-12-12
 created_by: Codex
 source_of_truth: repository
 status: VALID
 ---
 
-# 从 Stage 02 恢复
+# LLJYD v1 · 当前检查点
 
-根目录 `E:\Codex_project\JYD`。上述 head_commit 是生成检查点前的主体规划提交，含实验合同及问题。git log 和 PR 给出随后的报告与状态提交。核对 [guide](../guide.md)、[项目状态](PROJECT_STATE.json)、[版本](VERSION_STATE.json)、[当前计划](CURRENT_PLAN.md)、[决策](DECISIONS.md)、[验收](ACCEPTANCE.md)、[阻塞](BLOCKERS.md) 和 git status 后，以 [Stage 02 交接](../v1/reports/planning/STAGE02_HANDOFF.md)为恢复入口。
+工作区 `E:\Codex_project\JYD`。head_commit 指检查点前的证据提交，后续状态提交见 git log 和 [PR #3](https://github.com/loverlike1216/LLJYD/pull/3)。先读 [guide](../guide.md)、[项目](PROJECT_STATE.json)、[版本](VERSION_STATE.json)、[决策](DECISIONS.md)、[验收](ACCEPTANCE.md)、[阻塞](BLOCKERS.md)，复核 git status、origin、分支与最新证据。归档副本中的相对链接以 shared 为基准。
 
-## 本轮增量和证据
+## 已完成与证据
 
-PR #1 已合并，旧记录 OPEN 属历史。用户发起技术规划，继续同一 v1。以 0aef5d6 的[审计](../v1/reports/planning/BASELINE_AUDIT.md)和[静态数据](../v1/reports/planning/WORKLOAD_STATIC.json)为依据。18 项历史证据哈希匹配。WSL 两组件已启用但运行包不可用，HLS C 工程可编译运行。Stage 01 两项 SP 的内部精度传播有缺口，隔离重建后两次静态分析一致。计分与位串探针见 [BOUNDS](../v1/reports/planning/BOUNDS.json)。当前未执行 DUT、正式性能、布局、硬件或系统启动。
+用户[实际授权](../AI-interaction-memory/codex/stage03.md)取代 Stage 02 待启动状态。目标仍是国赛单一核心、统一配置和软件，同一位流优先。D03-01 限定八项独立原型。实现、仿真、两策略综合与布局布线、参考比对、九项交叉构建完成。未在板上、完整正式核、操作系统或实际赛务程序运行。没有冻结正式架构。主回归、双策略、额外切分和失败记录见 [验收报告](../v1/reports/stage03/SIMULATION_REPORT.md) 和 [交接](../v1/reports/stage03/STAGE03_HANDOFF.md)。
 
-## 结论和边界
+## 结论和恢复
 
-规划建议 ACCEPT WITH LIMITATIONS。面向国赛的单发射解耦、四槽按序提交、全精度积、参数化缓存和 Linux 同核能力均为 PENDING_POC，无已冻结正式架构。候选 Z 只作筛查。保留原负载、工具、AX7020 及未跟踪用户数据，严禁上传受限材料。国赛 RT 与 Linux 同核同 IP 同配置、原则同 bit。
+REVISE。B 四槽相对时间比 0.735，A′ 与 B 均未到 5 ns。发射、M、F、TLB、CDC/保持、软件装载和官方平台风险详见 [复审](../v1/reports/stage03/REVALIDATE_DECISION.md)。没有硬件通过或创新认定。V01–V13 覆盖按真实子集。P-001 至 011 仍需相应闭环，新增 [012](../AI-problem/problem/P-20261212-012__stage03-gate.md)。保持原输入、精度、同核、单次舍入、零错误、原阈值和所有失败回退。
 
-[11 个问题](PLANNING_PROBLEMS.md)仍需闭环。按[审查包](../v1/reports/planning/STAGE02_REVIEW_SUMMARY.md)核对问题版本。下一步等用户批准，未批准禁止启动 Stage 03。模型切换未由工具确认。检查点依据仓库、原始报告、HTTP 复核、探针结果及用户本轮任务，外部 ChatGPT 会话未取得。
+[当前计划](CURRENT_PLAN.md)为停止等审。没有 Stage 04、升级、合并、上板或迁移权限。保留用户未跟踪图片、本机资料、失败与原始报告，不上传受限数据。原始输出 `v1/artifacts/stage03`。本机追加批次已收尾。校验脚本已对运行记录和 1,211 个文件哈希条目核对。外部 ChatGPT 完整会话和模型切换状态不可验证，来源仅限 Git、本机、用户明示与工具输出。
